@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found - tps.sh</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/tps/styles.css">
+  <style>
+    /* 404 only. Same file is served at tps.sh/ and mivehchi.app/tps/. */
+    body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+    main { flex: 1; display: flex; align-items: center; }
+    .nf { padding: var(--s6) 0; }
+    .nf .code {
+      font-family: var(--font-display); font-weight: 700; letter-spacing: -0.04em; line-height: 1;
+      font-size: clamp(5rem, 22vw, 11rem); color: var(--accent); margin: 0 0 var(--s2);
+    }
+    .nf h1 { font-size: clamp(1.9rem, 5vw, 3rem); }
+    .nf .lede { margin-top: var(--s2); max-width: 44ch; color: var(--muted); font-size: 1.05rem; }
+    .nf .btn { margin-top: var(--s4); min-height: 48px; background: #c2410c; }
+    .nf .links { list-style: none; margin: var(--s4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); }
+    .nf .links a {
+      font-family: var(--font-mono); font-size: 14px; color: var(--fg); text-decoration: none;
+      border-bottom: 1px solid var(--accent); display: inline-flex; align-items: center; min-height: 44px;
+    }
+    .nf .links a:hover { color: var(--accent); }
+    .theme-toggle { min-height: 44px; min-width: 44px; }
+    .nav-link { min-height: 44px; display: inline-flex; align-items: center; }
+    .footer { margin-top: 0; }
+    :root[data-theme='dark'] .nf .code { color: #f0772f; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .nf .code { color: #f0772f; } }
+  </style>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('mv.theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="container">
+      <a class="wordmark" href="https://mivehchi.app">mivehchi<span class="dot">.</span>app</a>
+      <div class="topbar-right">
+        <a class="nav-link" href="https://github.com/parsamivehchi/tps.sh">GitHub</a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle color theme" title="Toggle theme">&#9680;</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="nf">
+      <div class="container">
+        <p class="code" aria-hidden="true">404</p>
+        <h1>Page not found</h1>
+        <p class="lede">That page does not exist. The benchmark is one page, so it is easy to find.</p>
+        <a class="btn" id="home" href="https://mivehchi.app/tps">Back to tps.sh</a>
+        <ul class="links">
+          <li><a data-hash="results" href="https://mivehchi.app/tps#results">Results</a></li>
+          <li><a data-hash="measures" href="https://mivehchi.app/tps#measures">What it measures</a></li>
+          <li><a data-hash="run" href="https://mivehchi.app/tps#run">Run it yourself</a></li>
+          <li><a href="https://github.com/parsamivehchi/tps.sh">GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="frow">
+        <div class="fl">PolyForm Noncommercial 1.0.0.</div>
+        <div class="fl"><a href="https://github.com/parsamivehchi/tps.sh">github.com/parsamivehchi/tps.sh</a></div>
+      </div>
+      <div class="fmeta">Built by <a href="https://mivehchi.app">Parsa Mivehchi</a></div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      document.getElementById('themeToggle').addEventListener('click', function () {
+        var set = root.getAttribute('data-theme');
+        var cur = set || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var next = cur === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('mv.theme', next); } catch (e) {}
+      });
+      // Home is "/" on tps.sh and "/tps" on the mivehchi.app mount. Same bytes serve both.
+      var p = location.pathname;
+      var base = (p === '/tps' || p.indexOf('/tps/') === 0) ? '/tps' : '';
+      if (base || location.hostname === 'tps.sh') {
+        document.getElementById('home').setAttribute('href', base || '/');
+        document.querySelectorAll('[data-hash]').forEach(function (a) {
+          a.setAttribute('href', (base || '/') + '#' + a.getAttribute('data-hash'));
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
