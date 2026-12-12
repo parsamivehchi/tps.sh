@@ -334,13 +334,20 @@ p { margin: 0; }
   color: var(--muted); padding: 6px 4px; transition: color .15s;
 }
 .nav-link:hover { color: var(--fg); }
-.theme-toggle {
-  font-family: var(--font-mono); font-size: 12px; cursor: pointer;
-  background: transparent; color: var(--muted); border: 1px solid var(--line);
-  border-radius: 8px; height: 30px; width: 34px; display: grid; place-items: center;
-  transition: color .15s, border-color .15s;
+.theme-switch {
+  display: inline-flex; gap: 2px; padding: 3px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--card);
 }
-.theme-toggle:hover { color: var(--fg); border-color: var(--muted); }
+.theme-switch[hidden] { display: none; }
+.theme-switch button {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 40px; height: 40px; padding: 0; border: 0; border-radius: 7px;
+  background: transparent; color: var(--muted); cursor: pointer;
+  -webkit-tap-highlight-color: transparent; transition: color .15s, background-color .15s;
+}
+@media (hover: hover) { .theme-switch button:hover { color: var(--fg); } }
+.theme-switch button[aria-pressed='true'] { background: var(--fg); color: var(--bg); }
+.theme-switch svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ================================================================
    HERO
@@ -593,7 +600,7 @@ tbody td .file { font-family: var(--font-mono); font-size: 12px; color: var(--ac
 @media (pointer: coarse), (max-width: 640px) {
   .wordmark { min-height: 44px; align-items: center; }
   .nav-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
-  .theme-toggle { width: 44px; height: 44px; }
+  .theme-switch button { width: 44px; height: 44px; }
   .copy-btn { min-height: 44px; min-width: 44px; }
   .footer .frow > .fl:last-child a, .footer .fmeta a { display: inline-flex; align-items: center; min-height: 44px; }
   .footer .frow > .fl:last-child a { border-bottom: 0; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
