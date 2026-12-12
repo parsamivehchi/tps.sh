@@ -1,0 +1,10 @@
+# Security headers for tps.sh (Cloudflare Pages). Served from the deploy root; the page is
+# also reachable at mivehchi.app/tps/ through a rewrite. script-src is hash-locked: after ANY edit
+# to an inline <script> in index.html or 404.html run `node scripts/check-site-headers.mjs` and
+# paste the new hashes here. style-src keeps 'unsafe-inline' because index.html uses style=""
+# attributes for the bar widths. Pages already sends nosniff and Referrer-Policy.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-F0TGckaNEbUE2vzOFTvvuDeIRpQBVvSuvXhX6r2XAzk=' 'sha256-GumkWCcUcRDdrCHQhDvMeNYnczf/eeDg+AGbIIYIJ9s=' 'sha256-2uF+YH3kmljDpeKai6hwTcNdmox3zNEfWZA6LIrqJrg='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cross-Origin-Opener-Policy: same-origin
