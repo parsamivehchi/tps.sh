@@ -16,6 +16,7 @@ def create_adapter(model: ModelDef) -> ModelAdapter:
             model_name=model.name,
             cost_input=model.cost_input,
             cost_output=model.cost_output,
+            effort=model.effort,
         )
     else:
         raise ValueError(f"Unknown provider: {model.provider}")

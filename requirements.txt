@@ -1,4 +1,4 @@
-anthropic
+anthropic>=2.24.0
 aiohttp
 typer[all]
 rich
