@@ -115,7 +115,8 @@ python -m llm_bench run --hardware-metrics            # With GPU/thermal capture
 python -m llm_bench run --no-cache                    # Skip cached cloud results
 
 # Post-processing
-python -m llm_bench judge <run_id>                    # Quality scoring via Claude Sonnet
+python -m llm_bench judge <run_id>                    # Quality scoring via Claude Sonnet (batch, half price)
+python -m llm_bench judge <run_id> --submit           # Submit only; run judge again later to collect
 python -m llm_bench analyze <run_id>                  # Generate analysis + rankings
 python -m llm_bench report <run_id>                   # Word + PowerPoint reports
 python -m llm_bench export <run_id>                   # Dashboard-ready JSON
@@ -199,7 +200,7 @@ tps.sh/
 
 ## Quality Scoring
 
-Each output is scored by Claude Sonnet 4.6 on three weighted criteria:
+The published results were scored by Claude Sonnet 4.6. New runs are scored by Claude Sonnet 5.6 through the Message Batches API (half price, usually within an hour, 24 hours at most), so do not compare scores between the two. The three weighted criteria are the same:
 
 | Criterion | Weight | Description |
 |-----------|--------|-------------|

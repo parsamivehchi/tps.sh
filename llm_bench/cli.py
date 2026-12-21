@@ -9,7 +9,10 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
-from llm_bench.config import MODELS, CATEGORIES, CATEGORY_LABELS, RESULTS_DIR, SCORED_DIR, EXPORTS_DIR
+from llm_bench.config import (
+    MODELS, CATEGORIES, CATEGORY_LABELS, RESULTS_DIR, SCORED_DIR, EXPORTS_DIR,
+    JUDGE_COST_INPUT, JUDGE_COST_OUTPUT,
+)
 
 app = typer.Typer(name="tps.sh", help="tps.sh — Tokens Per Second Benchmarking")
 console = Console()
@@ -44,13 +47,16 @@ def run(
 
 
 @app.command()
-def judge(run_id: str = typer.Argument(..., help="Run ID to judge")):
-    """Score all outputs using Claude Sonnet as judge."""
+def judge(
+    run_id: str = typer.Argument(..., help="Run ID to judge"),
+    submit: bool = typer.Option(False, "--submit", help="Submit the batch and exit; run judge again later to collect"),
+):
+    """Score all outputs using Claude Sonnet as judge (Message Batches API, half price)."""
     from dotenv import load_dotenv
     load_dotenv()
 
     from llm_bench.judge.scorer import judge_run
-    asyncio.run(judge_run(run_id))
+    asyncio.run(judge_run(run_id, submit_only=submit))
 
 
 @app.command()
@@ -105,9 +111,9 @@ def cost_estimate():
     table.add_row("", "")
     table.add_row("[bold]Total benchmark cost[/]", f"[bold]${costs['total']:.4f}[/]")
 
-    # Add judging estimate
+    # Add judging estimate (batch price; thinking tokens are not in the 150)
     total_outputs = len(MODELS) * len(prompts)
-    judge_cost = (total_outputs * 1150 * 3.0 / 1_000_000) + (total_outputs * 150 * 15.0 / 1_000_000)
+    judge_cost = (total_outputs * 1150 * JUDGE_COST_INPUT / 1_000_000) + (total_outputs * 150 * JUDGE_COST_OUTPUT / 1_000_000)
     table.add_row(f"Quality judging ({total_outputs} outputs via Sonnet)", f"${judge_cost:.4f}")
     table.add_row("[bold]Grand total[/]", f"[bold]${costs['total'] + judge_cost:.4f}[/]")
 

@@ -53,7 +53,7 @@ async def run_single(
         response = await adapter.generate(
             prompt=prompt.prompt,
             system=prompt.system,
-            max_tokens=DEFAULT_MAX_TOKENS,
+            max_tokens=model.max_tokens or DEFAULT_MAX_TOKENS,
         )
         response.prompt_id = prompt.id
         response.category = prompt.category

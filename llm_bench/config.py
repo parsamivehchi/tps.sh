@@ -26,6 +26,8 @@ class ModelDef:
     model_type: str      # description like "30B MoE"
     cost_input: float    # $ per 1M input tokens (0 for local)
     cost_output: float   # $ per 1M output tokens (0 for local)
+    effort: str | None = None      # output_config.effort; None sends no effort setting
+    max_tokens: int | None = None  # overrides DEFAULT_MAX_TOKENS
 
 
 MODELS: list[ModelDef] = [
@@ -44,6 +46,12 @@ MODELS: list[ModelDef] = [
     ModelDef("Claude Haiku 4.5", "claude-haiku-4-5", "anthropic", "Cloud", 1.0, 5.0),
     ModelDef("Claude Sonnet 4.6", "claude-sonnet-4-6", "anthropic", "Cloud", 3.0, 15.0),
     ModelDef("Claude Opus 4.6", "claude-opus-4-6", "anthropic", "Cloud", 5.0, 25.0),
+    # The 5.6 models always think, and thinking counts toward max_tokens. The rows above ran
+    # without thinking, so these use the lowest effort and get room for thinking plus the answer.
+    ModelDef("Claude Sonnet 5.6", "claude-sonnet-5-6", "anthropic", "Cloud", 2.0, 10.0,
+             effort="low", max_tokens=16000),
+    ModelDef("Claude Opus 5.6", "claude-opus-5-6", "anthropic", "Cloud", 4.0, 20.0,
+             effort="low", max_tokens=16000),
 ]
 
 MODEL_BY_NAME: dict[str, ModelDef] = {m.name: m for m in MODELS}
@@ -68,9 +76,14 @@ CATEGORY_LABELS = {
     "tool_calling": "Tool Calling / Agentic",
 }
 
-# Judge config
-JUDGE_MODEL = "claude-sonnet-4-6"
-JUDGE_MAX_TOKENS = 2048
+# Judge config. Runs scored before 2026-12-21 used claude-sonnet-4-6; each scored result
+# records its own judge_model. Do not compare scores that came from different judges.
+JUDGE_MODEL = "claude-sonnet-5-6"
+JUDGE_EFFORT = "low"
+JUDGE_MAX_TOKENS = 8192  # thinking counts toward this
+# Message Batches API price, $ per 1M tokens (half of the $2 / $10 list price)
+JUDGE_COST_INPUT = 1.0
+JUDGE_COST_OUTPUT = 5.0
 
 # Quality scoring weights
 QUALITY_WEIGHTS = {

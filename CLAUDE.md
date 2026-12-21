@@ -11,6 +11,7 @@ Python 3.12+ CLI (anthropic, typer, rich) in `llm_bench/` plus a React dashboard
 
 ## Run, gate, deploy
 - Python: `.venv/bin/pip install -r requirements.txt`, then `.venv/bin/python -m llm_bench.cli`.
+- Tests (offline, no key): `.venv/bin/pip install pytest`, then `.venv/bin/python -m pytest -q`.
 - Other entry points at repo root: `overnight_run.py`, `generate_comparison_pptx.py`.
 - Dashboard: `dashboard/package.json` scripts `dev`, `build` (`tsc -b && vite build`), `lint`; `bun.lock` present. Named URL `https://llmbench.localhost` (portless name `llmbench` in `dashboard/portless.json`, registered in `~/.claude/reference/localhost-registry.json`).
 - Deploy command and probe: none recorded in the repo (unverified 2026-10-22).
@@ -27,6 +28,8 @@ Python 3.12+ CLI (anthropic, typer, rich) in `llm_bench/` plus a React dashboard
 Follow [universal conventions](~/.claude/conventions/universal.md).
 
 ## Gotchas
+- `llm_bench run` without `-m` runs every row in `MODELS`, so it pays for the 4.6 and the 5.6 cloud models. Old rows stay so recorded runs still resolve; name models with `-m` to run fewer.
+- The judge moved from Sonnet 4.6 to Sonnet 5.6 on 2026-12-21 (each scored result records `judge_model`). Do not compare scores across judges. Report text and the dashboard note still name Sonnet 4.6, because they describe the published run.
 - README.md line 188 still labels `docs/` a "GitHub Pages site"; that label predates the Cloudflare Pages move in commit 59d19f6, so do not read it as the deploy target.
 
 ## Where history lives
