@@ -4,7 +4,7 @@
 # paste the new hashes here. style-src keeps 'unsafe-inline' because index.html uses style=""
 # attributes for the bar widths. Pages already sends nosniff and Referrer-Policy.
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'sha256-KduhFAtksBMNs1bIKO5e/cojs7fWdod7QONCFLlgFFo=' 'sha256-I6ps4I8PlJ12tUmdDiJlHNcg7bC3WqGZSlpmGPv9BCg=' 'sha256-gDS8niHmOieDbNQ0m63Aii+J/1ewlDDsMododXva6Bo='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'none'; connect-src 'self' https://cloudflareinsights.com; script-src 'sha256-KduhFAtksBMNs1bIKO5e/cojs7fWdod7QONCFLlgFFo=' 'sha256-I6ps4I8PlJ12tUmdDiJlHNcg7bC3WqGZSlpmGPv9BCg=' 'sha256-gDS8niHmOieDbNQ0m63Aii+J/1ewlDDsMododXva6Bo=' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Cross-Origin-Opener-Policy: same-origin
