@@ -7,13 +7,13 @@ Python 3.12+ CLI (anthropic, typer, rich) in `llm_bench/` plus a React dashboard
 - Status: Complete.
 - Live at tps.sh (Cloudflare Pages project tps-sh); mivehchi.app rewrites /tps to it. Canonical URL per site/tps/index.html (rel=canonical) is https://mivehchi.app/tps.
 - Corpus: 147 benchmarks, 7 models, $3.95 total cost (date of these figures unknown, unverified 2026-10-22).
-- Deploy target conflict in repo history: commit 59d19f6 (2026-08-30) says Cloudflare Pages; README.md line 188 still says `docs/` is a "GitHub Pages site". No wrangler config or ship.json exists to settle it (unverified 2026-10-22).
+- Deploy target is Cloudflare Pages, confirmed 2026-12-22 in the Cloudflare account. README.md line 188 still calls `docs/` a "GitHub Pages site".
 
 ## Run, gate, deploy
 - Python: `.venv/bin/pip install -r requirements.txt`, then `.venv/bin/python -m llm_bench.cli`.
 - Other entry points at repo root: `overnight_run.py`, `generate_comparison_pptx.py`.
 - Dashboard: `dashboard/package.json` scripts `dev`, `build` (`tsc -b && vite build`), `lint`; `bun.lock` present. Named URL `https://llmbench.localhost` (portless name `llmbench` in `dashboard/portless.json`, registered in `~/.claude/reference/localhost-registry.json`).
-- Deploy command and probe: none recorded in the repo (unverified 2026-10-22).
+- Deploy: `bash scripts/deploy-site.sh` (Cloudflare Pages project `tps-sh`, manual; merging deploys nothing). It uploads the page at the root AND under `/tps/`; never upload `site/tps` alone, that removes the styling. It checks four addresses at the end.
 
 ## Architecture map
 - `llm_bench/`: cli, config, models, runner, judge, analysis, hardware, export, reports, prompts.
