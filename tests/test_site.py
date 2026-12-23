@@ -164,6 +164,31 @@ class PublishedNumbers(unittest.TestCase):
         self.assertRegex(PAGE, r'<div class="speed-live" hidden>')
 
 
+def meta(name: str) -> str:
+    return html.unescape(first(rf'<meta (?:property|name)="{name}" content="([^"]*)"'))
+
+
+class SharePicture(unittest.TestCase):
+    def test_tags_point_at_a_picture_this_site_serves(self):
+        self.assertEqual(meta("og:image"), "https://tps.sh/og.png")
+        self.assertEqual((meta("og:image:width"), meta("og:image:height")), ("1200", "630"))
+        self.assertEqual(meta("twitter:card"), "summary_large_image")
+        self.assertTrue(meta("og:title") and meta("og:description"))
+
+    def test_the_picture_is_1200_by_630_and_small(self):
+        data = (SITE / "og.png").read_bytes()
+        self.assertEqual(data[:8], b"\x89PNG\r\n\x1a\n")
+        self.assertEqual((int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")), (1200, 630))
+        self.assertLess(len(data), 300_000)
+
+    def test_the_description_of_the_picture_says_the_published_speeds(self):
+        alt = meta("og:image:alt")
+        self.assertIn("February 26, 2026", alt)
+        for name, value in figures().items():
+            self.assertIn(f"{name.split(' (')[0]} {value['tps']}", alt)
+        self.assertIn("8 of 21", alt)
+
+
 class Shape(unittest.TestCase):
     def test_the_answer_is_not_a_tab_stop_because_it_never_scrolls(self):
         tag = first(r'(<pre id="answer"[^>]*>)')
