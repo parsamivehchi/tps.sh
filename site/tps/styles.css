@@ -166,10 +166,6 @@ p { margin: 0; }
    SECTION SCAFFOLD
    ================================================================ */
 .section { padding: var(--s6) 0; border-top: 1px solid var(--line); }
-.slabel {
-  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em;
-  color: var(--accent-text); margin-bottom: var(--s2);
-}
 .section h2 { font-size: clamp(1.5rem, 3.6vw, 2.1rem); max-width: 22ch; }
 .section .sub { margin-top: var(--s2); color: var(--muted); max-width: 62ch; }
 
@@ -321,7 +317,7 @@ tbody th .file { display: block; margin-top: 2px; font-family: var(--font-mono);
 .copy-btn {
   font-family: var(--font-mono); font-size: 11px; cursor: pointer;
   background: transparent; color: #9aa0a8; border: 1px solid var(--term-line);
-  border-radius: 7px; padding: 4px 10px; transition: color .15s, border-color .15s;
+  border-radius: var(--radius); padding: 4px 10px; transition: color .15s, border-color .15s;
 }
 .copy-btn:hover { color: #fff; border-color: #4b4f57; }
 .copy-btn.copied { color: var(--accent); border-color: var(--accent); }

@@ -129,7 +129,7 @@
           <button type="button" class="speed-go">Write both</button>
           <div class="lanes" data-tokens="355">
             <div class="lane cloud">
-              <label for="lane-a">Left model</label>
+              <label for="lane-a">First model</label>
               <select id="lane-a">
                 <option data-tps="169.7" data-ttft="0.5" data-kind="cloud" selected>Claude Haiku 4.5</option>
                 <option data-tps="77.7" data-ttft="1.0" data-kind="cloud">Claude Sonnet 4.6</option>
@@ -146,7 +146,7 @@
               <p class="lane-wait">First word after <b>0.5 s</b> on average in the run. Not played here.</p>
             </div>
             <div class="lane local">
-              <label for="lane-b">Right model</label>
+              <label for="lane-b">Second model</label>
               <select id="lane-b">
                 <option data-tps="169.7" data-ttft="0.5" data-kind="cloud">Claude Haiku 4.5</option>
                 <option data-tps="77.7" data-ttft="1.0" data-kind="cloud">Claude Sonnet 4.6</option>
@@ -167,7 +167,7 @@
         </div>
         <details class="answer">
           <summary>Read the whole answer</summary>
-          <pre id="answer" tabindex="0" aria-label="Claude Haiku 4.5's answer">```python
+          <pre id="answer" tabindex="0" role="region" aria-label="Claude Haiku 4.5's answer">```python
 def flatten(lst):
     """Recursively flattens an arbitrarily nested list."""
     result = []
@@ -275,7 +275,7 @@ if __name__ == "__main__":
             <span class="cb-title">bash</span>
             <button type="button" class="copy-btn" data-copy="install">Copy</button>
           </div>
-          <pre tabindex="0" aria-label="Install and run commands"><code id="install"><span class="cm"># Clone</span>
+          <pre tabindex="0" role="region" aria-label="Install and run commands"><code id="install"><span class="cm"># Clone</span>
 git clone https://github.com/parsamivehchi/tps.sh.git
 cd tps.sh
 
@@ -352,7 +352,7 @@ python -m llm_bench run</code></pre>
         var go = live.querySelector('.speed-go');
         var said = live.querySelector('[role="status"]');
         var still = window.matchMedia('(prefers-reduced-motion: reduce)');
-        var frame = 0;
+        var frame = 0, pressed = 0;
         function secs(v) { return v < 10 ? v.toFixed(1) : String(Math.round(v)); }
         var lanes = Array.prototype.map.call(live.querySelectorAll('.lane'), function (el) {
           return {
@@ -405,7 +405,12 @@ python -m llm_bench run</code></pre>
           }
           frame = requestAnimationFrame(step);
         }
-        go.addEventListener('click', function () { if (frame) reset(); else play(); });
+        go.addEventListener('click', function (e) {
+          // A double tap must not start and stop in one go.
+          if (frame && e.timeStamp - pressed < 400) return;
+          pressed = e.timeStamp;
+          if (frame) reset(); else play();
+        });
         lanes.forEach(function (lane) { lane.pick.addEventListener('change', reset); });
         if (still.addEventListener) still.addEventListener('change', reset);
         reset();
