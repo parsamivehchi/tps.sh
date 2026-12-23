@@ -116,7 +116,7 @@ class PublishedNumbers(unittest.TestCase):
         self.assertIn(f"{max(float(v['q']) for v in best.values()):.2f} <small>/ 10", block)
         run = sum(r["cost_usd"] for r in published()["results"])
         self.assertIn(f"${run:.2f} run + $1.26 judging", block)
-        self.assertIn("$3.95", block)
+        self.assertIn(f"${run + 1.26:.2f}", block)
 
     def test_speed_part_offers_every_model_at_its_published_speed(self):
         selects = re.findall(r"<select\b.*?</select>", PAGE, re.S)
@@ -134,6 +134,20 @@ class PublishedNumbers(unittest.TestCase):
         self.assertEqual(len(menus), 2)
         for menu in menus:
             self.assertIn('autocomplete="off"', menu)
+
+    def test_prompts_with_no_answer_are_said_where_the_averages_are_shown(self):
+        empty = {}
+        for row in published()["results"]:
+            if not row["output_tokens"]:
+                self.assertGreaterEqual(row["total_time_ms"], 300_000, row["prompt_id"])
+                self.assertEqual((row["tokens_per_sec"], row["ttft_ms"]), (0, 0), row["prompt_id"])
+                empty[row["model_name"]] = empty.get(row["model_name"], 0) + 1
+        self.assertEqual(list(empty), ["glm-4.7-flash"])
+        note = first(r'<p class="sub speed-note">(.*?)</p>')
+        self.assertIn(f"nothing on {empty['glm-4.7-flash']} of the run's 21 prompts", note)
+        self.assertIn("300 seconds", note)
+        # Shown with script, without it and in print.
+        self.assertNotIn("speed-note", CSS)
 
     def test_speed_part_types_a_real_answer(self):
         row = demo_row()

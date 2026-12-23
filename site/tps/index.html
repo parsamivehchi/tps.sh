@@ -124,6 +124,7 @@
       <div class="container">
         <h2 id="speed-title">The same answer at two speeds</h2>
         <p class="sub">Asked for a Python function that flattens a nested list, Claude Haiku 4.5 answered in 355 tokens. Each side writes that one answer at a model's average speed in the run, so speed is the only difference.</p>
+        <p class="sub speed-note">glm-4.7-flash returned nothing on 8 of the run's 21 prompts, each after about 300 seconds. Its averages here and in the chart count those as zero, for speed and for the wait.</p>
         <p class="speed-static">At those speeds the 355 tokens take 2.1 s for Claude Haiku 4.5, 4.6 s for Claude Sonnet 4.6, 4.6 s for Claude Opus 4.6, 7.3 s for qwen3-coder, 23 s for qwen2.5-coder:14b, 24 s for deepseek-r1:14b, 35 s for glm-4.7-flash. The wait before the first word is not counted.</p>
         <div class="speed-live" hidden>
           <button type="button" class="speed-go">Write both</button>
