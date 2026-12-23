@@ -600,3 +600,14 @@ tbody td .file { font-family: var(--font-mono); font-size: 12px; color: var(--ac
   .footer .frow > .fl:last-child a, .footer .fmeta a { display: inline-flex; align-items: center; min-height: 44px; }
   .footer .frow > .fl:last-child a { border-bottom: 0; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 }
+
+/* Phone header: "by mivehchi.app" takes two short lines. Below 381 px there is no room for the
+   GitHub link as well; the footer carries the same one. */
+@media (max-width: 520px) {
+  .brand { gap: var(--s1); }
+  .byline { width: min-content; font-size: 11px; line-height: 1.25; }
+  .topbar-right { gap: 4px; }
+}
+@media (max-width: 380px) {
+  .topbar .nav-link { display: none; }
+}
