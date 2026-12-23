@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://mivehchi.app/tps">
   <link rel="preload" href="/tps/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/tps/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/tps/styles.css">
+  <link rel="stylesheet" href="/tps/styles.css?v=20261223b">
   <script>
     (function () {
       try {
@@ -27,7 +27,10 @@
 
   <header class="topbar">
     <div class="container">
-      <a class="wordmark" href="https://mivehchi.app">mivehchi<span class="dot">.</span>app</a>
+      <div class="brand">
+        <a class="wordmark" href="#top">tps<span class="dot">.</span>sh</a>
+        <a class="byline" href="https://mivehchi.app">by mivehchi.app</a>
+      </div>
       <div class="topbar-right">
         <a class="nav-link" href="https://github.com/parsamivehchi/tps.sh">GitHub</a>
         <div class="theme-switch" id="themeSwitch" role="group" aria-label="Colour mode" hidden>
@@ -113,7 +116,7 @@
           </div>
         </div>
 
-        <p class="caption">Results from one benchmark run on an M2 Max (32GB unified memory). Quality is scored by Claude Sonnet 4.6 out of 10; 62 of the 147 scores are Claude judging Claude, which is flagged in every report rather than hidden and may inflate cloud quality. Cost is the dollar total for the cloud calls in the run; local models cost nothing to run. TTFT is time to first token.</p>
+        <p class="caption">Results from one benchmark run on February 26, 2026, on an M2 Max (32GB unified memory). Quality is scored by Claude Sonnet 4.6 out of 10; 62 of the 147 scores are Claude judging Claude, which is flagged in every report rather than hidden and may inflate cloud quality. Cost is the dollar total for the cloud calls in the run; local models cost nothing to run. TTFT is time to first token.</p>
       </div>
     </section>
 
@@ -225,19 +228,6 @@ python -m llm_bench run</code></pre>
           <span class="req">Anthropic API key <span class="m">cloud models</span></span>
           <span class="req">Apple Silicon <span class="m">M2 Max 32GB used</span></span>
           <span class="req">Node / Bun <span class="m">optional, dashboard</span></span>
-        </div>
-      </div>
-    </section>
-
-    <!-- OUTBOUND CTA -->
-    <section class="section" id="live">
-      <div class="container">
-        <div class="cta">
-          <div class="ct">
-            <h3>See the full interactive results</h3>
-            <p>Charts, per-category breakdowns, and the hardware guide live at the interactive site.</p>
-          </div>
-          <a class="btn" href="https://tps.sh">Open tps.sh &nearr;</a>
         </div>
       </div>
     </section>
