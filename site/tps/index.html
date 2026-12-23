@@ -168,7 +168,7 @@
         </div>
         <details class="answer">
           <summary>Read the whole answer</summary>
-          <pre id="answer" tabindex="0" role="region" aria-label="Claude Haiku 4.5's answer">```python
+          <pre id="answer">```python
 def flatten(lst):
     """Recursively flattens an arbitrarily nested list."""
     result = []
@@ -353,7 +353,7 @@ python -m llm_bench run</code></pre>
         var go = live.querySelector('.speed-go');
         var said = live.querySelector('[role="status"]');
         var still = window.matchMedia('(prefers-reduced-motion: reduce)');
-        var frame = 0, pressed = 0;
+        var frame = 0, pressed = -Infinity;
         function secs(v) { return v < 10 ? v.toFixed(1) : String(Math.round(v)); }
         var lanes = Array.prototype.map.call(live.querySelectorAll('.lane'), function (el) {
           return {
@@ -398,7 +398,8 @@ python -m llm_bench run</code></pre>
               } else {
                 lane.done = true;
                 lane.status.textContent = 'Done: ' + tokens + ' tokens in ' + secs(tokens / tps) + ' s.';
-                said.textContent += chosen(lane).text + ' finished in ' + secs(tokens / tps) + ' seconds. ';
+                var news = chosen(lane).text + ' finished in ' + secs(tokens / tps) + ' seconds. ';
+                if (said.textContent.indexOf(news) < 0) said.textContent += news;
               }
             });
             if (running) frame = requestAnimationFrame(step);
@@ -407,8 +408,8 @@ python -m llm_bench run</code></pre>
           frame = requestAnimationFrame(step);
         }
         go.addEventListener('click', function (e) {
-          // A double tap must not start and stop in one go.
-          if (frame && e.timeStamp - pressed < 400) return;
+          // The second half of a double tap does not undo the first.
+          if (e.timeStamp - pressed < 400) return;
           pressed = e.timeStamp;
           if (frame) reset(); else play();
         });

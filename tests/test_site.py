@@ -165,6 +165,10 @@ class PublishedNumbers(unittest.TestCase):
 
 
 class Shape(unittest.TestCase):
+    def test_the_answer_is_not_a_tab_stop_because_it_never_scrolls(self):
+        tag = first(r'(<pre id="answer"[^>]*>)')
+        self.assertEqual(tag, '<pre id="answer">')
+
     def test_only_geist_and_geist_mono_served_by_the_page(self):
         faces = re.findall(r"@font-face\s*\{.*?\}", CSS, re.S)
         self.assertEqual({re.search(r"font-family: '([^']+)'", f).group(1) for f in faces}, {"Geist", "Geist Mono"})
