@@ -1,248 +1,20 @@
-/* Self-hosted web fonts (SIL Open Font License 1.1, see fonts/OFL-*.txt). These are the exact
-   @font-face rules and woff2 files Google Fonts served for JetBrains Mono 400-600 and
-   Space Grotesk 500-700, with only the src changed. Paths are relative to this file, so they
-   resolve under /tps/ on both tps.sh and the mivehchi.app/tps mount. */
-/* cyrillic-ext */
+/* Geist and Geist Mono, served by the page itself (SIL Open Font License 1.1, fonts/OFL-Geist.txt):
+   one variable file each, Latin only. Paths are relative to this file, so they resolve under /tps/
+   on both tps.sh and the mivehchi.app/tps mount. */
 @font-face {
-  font-family: 'JetBrains Mono';
+  font-family: 'Geist';
   font-style: normal;
-  font-weight: 400;
+  font-weight: 100 900;
   font-display: swap;
-  src: url(fonts/jetbrains-mono-cyrillic-ext.woff2) format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-/* cyrillic */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(fonts/jetbrains-mono-cyrillic.woff2) format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-/* greek */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(fonts/jetbrains-mono-greek.woff2) format('woff2');
-  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(fonts/jetbrains-mono-vietnamese.woff2) format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(fonts/jetbrains-mono-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(fonts/jetbrains-mono-latin.woff2) format('woff2');
+  src: url(fonts/geist-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-/* cyrillic-ext */
 @font-face {
-  font-family: 'JetBrains Mono';
+  font-family: 'Geist Mono';
   font-style: normal;
-  font-weight: 500;
+  font-weight: 100 900;
   font-display: swap;
-  src: url(fonts/jetbrains-mono-cyrillic-ext.woff2) format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-/* cyrillic */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(fonts/jetbrains-mono-cyrillic.woff2) format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-/* greek */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(fonts/jetbrains-mono-greek.woff2) format('woff2');
-  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(fonts/jetbrains-mono-vietnamese.woff2) format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(fonts/jetbrains-mono-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(fonts/jetbrains-mono-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* cyrillic-ext */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(fonts/jetbrains-mono-cyrillic-ext.woff2) format('woff2');
-  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
-}
-/* cyrillic */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(fonts/jetbrains-mono-cyrillic.woff2) format('woff2');
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-/* greek */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(fonts/jetbrains-mono-greek.woff2) format('woff2');
-  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(fonts/jetbrains-mono-vietnamese.woff2) format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(fonts/jetbrains-mono-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(fonts/jetbrains-mono-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Space Grotesk';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(fonts/space-grotesk-vietnamese.woff2) format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Space Grotesk';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(fonts/space-grotesk-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Space Grotesk';
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url(fonts/space-grotesk-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Space Grotesk';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(fonts/space-grotesk-vietnamese.woff2) format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Space Grotesk';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(fonts/space-grotesk-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Space Grotesk';
-  font-style: normal;
-  font-weight: 600;
-  font-display: swap;
-  src: url(fonts/space-grotesk-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* vietnamese */
-@font-face {
-  font-family: 'Space Grotesk';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(fonts/space-grotesk-vietnamese.woff2) format('woff2');
-  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
-}
-/* latin-ext */
-@font-face {
-  font-family: 'Space Grotesk';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(fonts/space-grotesk-latin-ext.woff2) format('woff2');
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* latin */
-@font-face {
-  font-family: 'Space Grotesk';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(fonts/space-grotesk-latin.woff2) format('woff2');
+  src: url(fonts/geist-mono-latin.woff2) format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -256,13 +28,13 @@
   --card: #ffffff;
   --line: #e7e5e1;
 
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-display: 'Geist', system-ui, sans-serif;
+  --font-body: 'Geist', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
   --s1: 8px;  --s2: 16px; --s3: 24px; --s4: 32px;
   --s5: 48px; --s6: 64px; --s7: 96px; --s8: 128px;
-  --radius: 10px;
+  --radius: 2px;
   --maxw: 1080px;
 }
 @media (prefers-color-scheme: dark) {
@@ -293,6 +65,7 @@
    RESET + BASE
    ================================================================ */
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -314,7 +87,7 @@ p { margin: 0; }
 .mono { font-family: var(--font-mono); }
 .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--s3); }
 
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius); }
 
 /* ================================================================
    TOP BAR
@@ -343,12 +116,11 @@ p { margin: 0; }
 .nav-link:hover { color: var(--fg); }
 .theme-switch {
   display: inline-flex; gap: 2px; padding: 3px;
-  border: 1px solid var(--line); border-radius: 10px; background: var(--card);
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--card);
 }
-.theme-switch[hidden] { display: none; }
 .theme-switch button {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 40px; height: 40px; padding: 0; border: 0; border-radius: 7px;
+  width: 40px; height: 40px; padding: 0; border: 0; border-radius: var(--radius);
   background: transparent; color: var(--muted); cursor: pointer;
   -webkit-tap-highlight-color: transparent; transition: color .15s, background-color .15s;
 }
@@ -394,10 +166,6 @@ p { margin: 0; }
    SECTION SCAFFOLD
    ================================================================ */
 .section { padding: var(--s6) 0; border-top: 1px solid var(--line); }
-.slabel {
-  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em;
-  color: var(--accent-text); margin-bottom: var(--s2);
-}
 .section h2 { font-size: clamp(1.5rem, 3.6vw, 2.1rem); max-width: 22ch; }
 .section .sub { margin-top: var(--s2); color: var(--muted); max-width: 62ch; }
 
@@ -454,49 +222,85 @@ p { margin: 0; }
 .bar-meta b { color: var(--fg); font-weight: 600; }
 .caption {
   margin-top: var(--s4); font-size: 13.5px; color: var(--muted);
-  border-left: 2px solid var(--accent); padding-left: var(--s2); max-width: 74ch;
+  max-width: 74ch;
 }
 
 /* ================================================================
-   MEASURE CARDS
+   SPEED  (one real answer written at two measured speeds)
    ================================================================ */
-.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); margin-top: var(--s4); }
-.mcard {
+.speed-static { margin-top: var(--s3); max-width: 70ch; font-variant-numeric: tabular-nums; }
+.has-speed .speed-static { display: none; }
+.lanes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); margin-top: var(--s3); }
+.lane { display: flex; flex-direction: column; min-width: 0; --lane: var(--accent); }
+.lane.local { --lane: var(--local); }
+.lane label { font-size: 13px; color: var(--muted); }
+.lane select {
+  width: 100%; min-height: 44px; margin-top: 4px; padding: 0 10px;
+  font-family: var(--font-mono); font-size: 16px; color: var(--fg); background: var(--card);
+  border: 1px solid var(--line); border-radius: var(--radius);
+}
+.lane-speed { margin-top: var(--s2); font-size: 14px; color: var(--muted); }
+.lane-speed b { font-family: var(--font-mono); font-size: 28px; font-weight: 600; color: var(--fg); font-variant-numeric: tabular-nums; margin-right: 4px; }
+.lane-out {
+  height: 224px; margin: var(--s1) 0 0; padding: 12px var(--s2); overflow: hidden;
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-  padding: var(--s3);
+  font-family: var(--font-mono); font-size: 12px; line-height: 20px; white-space: pre-wrap; overflow-wrap: anywhere;
 }
-.mcard .ic { font-family: var(--font-mono); font-size: 12px; color: var(--accent-text); letter-spacing: 0.06em; }
-.mcard h3 { font-family: var(--font-display); font-size: 1.15rem; margin: 10px 0 8px; letter-spacing: -0.01em; }
-.mcard p { color: var(--muted); font-size: 14px; }
-.mcard .stat { font-family: var(--font-mono); font-size: 13px; margin-top: 12px; color: var(--fg); font-variant-numeric: tabular-nums; }
+.lane-out:empty::before { content: 'Nothing written yet.'; color: var(--muted); }
+.lane-bar { height: 6px; margin-top: var(--s1); background: var(--line); }
+.lane-bar i { display: block; height: 100%; background: var(--lane); transform-origin: left center; transform: scaleX(0); }
+.lane-status { margin-top: var(--s1); font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+.lane-wait { margin-top: 4px; font-size: 13px; color: var(--muted); }
+.speed-go {
+  margin-top: var(--s4); min-height: 44px; min-width: 160px; padding: 0 var(--s3); cursor: pointer;
+  font-family: var(--font-body); font-size: 15px; font-weight: 600;
+  color: #fff; background: #c2410c; border: 0; border-radius: var(--radius);
+}
+.answer { margin-top: var(--s3); }
+.answer summary { min-height: 44px; display: flex; align-items: center; gap: var(--s1); cursor: pointer; font-size: 14px; }
+.answer summary::before { content: '+'; font-family: var(--font-mono); color: var(--accent-text); }
+.answer[open] summary::before { content: '-'; }
+.answer pre {
+  margin: 0; padding: var(--s2); white-space: pre-wrap; overflow-wrap: anywhere;
+  font-family: var(--font-mono); font-size: 12px; line-height: 20px; border: 1px solid var(--line);
+}
+.answer p { margin-top: var(--s1); font-size: 13px; color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .lane-out, .lane-bar, .speed-go { display: none; }
+}
 
 /* ================================================================
-   FLOW
+   WHAT IT MEASURES  (ruled list) + HOW IT WORKS (ruled row)
    ================================================================ */
-.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin-top: var(--s4); }
-.flow-step {
-  flex: 1 1 150px; background: var(--card); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: var(--s2) var(--s3); position: relative;
+.measures, .flow { list-style: none; padding: 0; margin: var(--s4) 0 0; border-top: 1px solid var(--line); }
+.measures li {
+  display: grid; grid-template-columns: 130px minmax(0, 1fr) 260px; gap: var(--s1) var(--s3);
+  align-items: baseline; padding: var(--s2) 0; border-bottom: 1px solid var(--line);
 }
-.flow-step .n { font-family: var(--font-mono); font-size: 11px; color: var(--accent-text); }
-.flow-step .t { font-family: var(--font-display); font-weight: 600; margin-top: 6px; font-size: 1rem; }
-.flow-step .d { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); margin-top: 4px; }
-.flow-arrow { align-self: center; color: var(--muted); font-family: var(--font-mono); }
+.measures h3 { font-size: 1.05rem; }
+.measures p { color: var(--muted); font-size: 14px; }
+.measures .fig { text-align: right; font-variant-numeric: tabular-nums; }
+.measures .fig b { display: block; font-family: var(--font-mono); font-size: 20px; font-weight: 600; color: var(--fg); }
+.measures .fig small { font-size: 13px; font-weight: 400; color: var(--muted); }
+.measures .fig span { font-size: 13px; }
+.flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+.flow li { padding: var(--s2) var(--s2) var(--s2) 0; }
+.flow li + li { padding-left: var(--s2); border-left: 1px solid var(--line); }
+.flow h3 { font-size: 1rem; letter-spacing: -0.01em; line-height: 1.3; }
+.flow p { margin-top: 4px; font-size: 13px; color: var(--muted); }
 
 /* ================================================================
    TABLE
    ================================================================ */
-.table-wrap { margin-top: var(--s4); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 520px; }
-thead th {
-  text-align: left; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--muted); padding: 12px var(--s3);
-  background: var(--card); border-bottom: 1px solid var(--line); font-weight: 500;
-}
-tbody td { padding: 12px var(--s3); border-bottom: 1px solid var(--line); vertical-align: top; }
-tbody tr:last-child td { border-bottom: 0; }
-tbody td:first-child { font-family: var(--font-mono); font-weight: 600; white-space: nowrap; }
-tbody td .file { font-family: var(--font-mono); font-size: 12px; color: var(--accent-text); }
+.table-wrap { margin-top: var(--s4); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 14px; }
+th, td { text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+thead th { font-size: 12px; font-weight: 500; color: var(--muted); padding: 10px var(--s2) 10px 0; border-bottom: 1px solid var(--line); }
+tbody th, tbody td { padding: 12px var(--s2) 12px 0; border-bottom: 1px solid var(--line); }
+tbody tr:last-child > * { border-bottom: 0; }
+tbody th { font-weight: 600; }
+tbody th .file { display: block; margin-top: 2px; font-family: var(--font-mono); font-size: 12px; font-weight: 400; color: var(--accent-text); }
 
 /* ================================================================
    CODE BLOCK  (always dark)
@@ -513,7 +317,7 @@ tbody td .file { font-family: var(--font-mono); font-size: 12px; color: var(--ac
 .copy-btn {
   font-family: var(--font-mono); font-size: 11px; cursor: pointer;
   background: transparent; color: #9aa0a8; border: 1px solid var(--term-line);
-  border-radius: 7px; padding: 4px 10px; transition: color .15s, border-color .15s;
+  border-radius: var(--radius); padding: 4px 10px; transition: color .15s, border-color .15s;
 }
 .copy-btn:hover { color: #fff; border-color: #4b4f57; }
 .copy-btn.copied { color: var(--accent); border-color: var(--accent); }
@@ -528,12 +332,8 @@ tbody td .file { font-family: var(--font-mono); font-size: 12px; color: var(--ac
 /* ================================================================
    REQUIREMENTS
    ================================================================ */
-.reqs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: var(--s4); }
-.req {
-  font-family: var(--font-mono); font-size: 13px; padding: 8px 14px;
-  border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--fg);
-}
-.req .m { color: var(--muted); }
+.need-title { font-size: 1.05rem; margin-top: var(--s5); }
+.sub code { font-family: var(--font-mono); font-size: .9em; }
 
 /* ================================================================
    BUTTON  (the 404 page)
@@ -552,13 +352,6 @@ tbody td .file { font-family: var(--font-mono); font-size: 12px; color: var(--ac
 /* ================================================================
    LICENSE + FOOTER
    ================================================================ */
-.license {
-  margin-top: var(--s4); border: 1px solid var(--line); border-left: 3px solid var(--accent);
-  border-radius: var(--radius); padding: var(--s3) var(--s4); background: var(--card);
-}
-.license .lk { font-family: var(--font-mono); font-size: 12px; color: var(--accent-text); letter-spacing: 0.06em; }
-.license h3 { font-family: var(--font-display); margin: 8px 0; font-size: 1.2rem; }
-.license p { color: var(--muted); font-size: 14px; }
 .license a { color: var(--accent-text); }
 
 .footer { border-top: 1px solid var(--line); padding: var(--s5) 0 var(--s6); margin-top: var(--s5); }
@@ -572,19 +365,29 @@ tbody td .file { font-family: var(--font-mono); font-size: 12px; color: var(--ac
    RESPONSIVE
    ================================================================ */
 @media (max-width: 760px) {
-  .grid3 { grid-template-columns: 1fr; }
+  .lanes { grid-template-columns: minmax(0, 1fr); }
+  .lane-out { height: 132px; }
+  .lanes { gap: var(--s3); }
+  thead th:first-child { width: 58%; }
+  .measures li { grid-template-columns: minmax(0, 1fr) auto; }
+  .measures li > p:not(.fig) { grid-column: 1 / -1; grid-row: 2; }
+  .measures .fig { grid-column: 2; grid-row: 1; }
+  .flow { grid-template-columns: minmax(0, 1fr); }
+  .flow li, .flow li + li { padding: 12px 0; border-left: 0; }
+  .flow li + li { border-top: 1px solid var(--line); }
   .bar-row { grid-template-columns: 1fr; gap: 8px; padding: 14px var(--s1); }
   .bar-track { order: 3; }
   .bar-meta { text-align: left; order: 4; }
   .bar-id { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .bar-id .badge { margin-top: 0; }
-  .flow-arrow { display: none; }
-  .flow-step { flex-basis: 100%; }
   .nav-link.hide-sm { display: none; }
 }
 @media (max-width: 420px) {
   .container { padding: 0 var(--s2); }
   .specstrip .cell { min-width: 50%; flex-basis: 50%; }
+  thead th:first-child { width: 62%; }
+  tbody th { padding-right: var(--s1); }
+  tbody th .file { font-size: 11px; }
 }
 
 /* ================================================================
@@ -610,4 +413,24 @@ tbody td .file { font-family: var(--font-mono); font-size: 12px; color: var(--ac
 }
 @media (max-width: 380px) {
   .topbar .nav-link { display: none; }
+}
+
+/* ================================================================
+   PRINT: light paper, the speeds as a sentence, nothing to press
+   ================================================================ */
+@media print {
+  :root, :root:not([data-theme='light']), :root[data-theme='dark'] {
+    --bg: #fff; --fg: #17181c; --muted: #555a61; --card: #fff; --line: #c9c7c2;
+    --accent-text: #c2410c; --local-text: #3a6894; --term-bg: #fff; --term-fg: #17181c; --term-line: #c9c7c2;
+  }
+  .topbar { position: static; }
+  .theme-switch, .copy-btn, .speed-live, .answer { display: none !important; }
+  .has-speed .speed-static { display: block; }
+  .bar-fill, .swatch { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .bar-fill { animation: none; }
+  .codeblock .cm { color: #555a61; }
+  .codeblock code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .section { padding: var(--s4) 0; }
+  .flow li, .measures li, tr, .bar-row { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
 }

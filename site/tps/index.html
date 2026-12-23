@@ -10,9 +10,9 @@
   <meta property="og:title" content="tps.sh - How fast is local, really?">
   <meta property="og:description" content="Seven models, 147 tests, one honest benchmark. Local Ollama versus Claude API on Apple Silicon, across 21 coding prompts.">
   <meta property="og:url" content="https://mivehchi.app/tps">
-  <link rel="preload" href="/tps/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/tps/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/tps/styles.css?v=20261223b">
+  <link rel="preload" href="/tps/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/tps/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/tps/styles.css?v=20261224">
   <script>
     (function () {
       try {
@@ -62,7 +62,6 @@
     <!-- RESULTS / BAR RACK -->
     <section class="section" id="results">
       <div class="container">
-        <div class="slabel">// results</div>
         <h2>Throughput, sorted by tokens per second</h2>
         <p class="sub">Bar length is tokens per second. The gap between cloud and local is the whole story: local is real and free, but on this machine it trails the API on raw speed.</p>
 
@@ -120,71 +119,147 @@
       </div>
     </section>
 
+    <!-- THE SAME ANSWER AT TWO SPEEDS -->
+    <section class="section" id="speed" aria-labelledby="speed-title">
+      <div class="container">
+        <h2 id="speed-title">The same answer at two speeds</h2>
+        <p class="sub">Asked for a Python function that flattens a nested list, Claude Haiku 4.5 answered in 355 tokens. Each side writes that one answer at a model's average speed in the run, so speed is the only difference.</p>
+        <p class="sub speed-note">glm-4.7-flash returned nothing on 8 of the run's 21 prompts, each after about 300 seconds. Its averages here and in the chart count those as zero, for speed and for the wait.</p>
+        <p class="speed-static">At those speeds the 355 tokens take 2.1 s for Claude Haiku 4.5, 4.6 s for Claude Sonnet 4.6, 4.6 s for Claude Opus 4.6, 7.3 s for qwen3-coder, 23 s for qwen2.5-coder:14b, 24 s for deepseek-r1:14b, 35 s for glm-4.7-flash. The wait before the first word is not counted.</p>
+        <div class="speed-live" hidden>
+          <button type="button" class="speed-go">Write both</button>
+          <div class="lanes" data-tokens="355">
+            <div class="lane cloud">
+              <label for="lane-a">First model</label>
+              <select id="lane-a" autocomplete="off">
+                <option data-tps="169.7" data-ttft="0.5" data-kind="cloud" selected>Claude Haiku 4.5</option>
+                <option data-tps="77.7" data-ttft="1.0" data-kind="cloud">Claude Sonnet 4.6</option>
+                <option data-tps="76.6" data-ttft="1.8" data-kind="cloud">Claude Opus 4.6</option>
+                <option data-tps="48.8" data-ttft="1.1" data-kind="local">qwen3-coder (30B MoE)</option>
+                <option data-tps="15.6" data-ttft="1.5" data-kind="local">qwen2.5-coder:14b</option>
+                <option data-tps="14.6" data-ttft="70.2" data-kind="local">deepseek-r1:14b</option>
+                <option data-tps="10.2" data-ttft="54.8" data-kind="local">glm-4.7-flash (~9B)</option>
+              </select>
+              <p class="lane-speed"><b>169.7</b> tokens per second</p>
+              <pre class="lane-out" aria-hidden="true"></pre>
+              <div class="lane-bar" aria-hidden="true"><i></i></div>
+              <p class="lane-status"></p>
+              <p class="lane-wait">First word after <b>0.5 s</b> on average in the run. Not played here.</p>
+            </div>
+            <div class="lane local">
+              <label for="lane-b">Second model</label>
+              <select id="lane-b" autocomplete="off">
+                <option data-tps="169.7" data-ttft="0.5" data-kind="cloud">Claude Haiku 4.5</option>
+                <option data-tps="77.7" data-ttft="1.0" data-kind="cloud">Claude Sonnet 4.6</option>
+                <option data-tps="76.6" data-ttft="1.8" data-kind="cloud">Claude Opus 4.6</option>
+                <option data-tps="48.8" data-ttft="1.1" data-kind="local">qwen3-coder (30B MoE)</option>
+                <option data-tps="15.6" data-ttft="1.5" data-kind="local">qwen2.5-coder:14b</option>
+                <option data-tps="14.6" data-ttft="70.2" data-kind="local">deepseek-r1:14b</option>
+                <option data-tps="10.2" data-ttft="54.8" data-kind="local" selected>glm-4.7-flash (~9B)</option>
+              </select>
+              <p class="lane-speed"><b>10.2</b> tokens per second</p>
+              <pre class="lane-out" aria-hidden="true"></pre>
+              <div class="lane-bar" aria-hidden="true"><i></i></div>
+              <p class="lane-status"></p>
+              <p class="lane-wait">First word after <b>54.8 s</b> on average in the run. Not played here.</p>
+            </div>
+          </div>
+          <p class="sr-only" role="status"></p>
+        </div>
+        <details class="answer">
+          <summary>Read the whole answer</summary>
+          <pre id="answer">```python
+def flatten(lst):
+    """Recursively flattens an arbitrarily nested list."""
+    result = []
+    for item in lst:
+        if isinstance(item, list):
+            result.extend(flatten(item))
+        else:
+            result.append(item)
+    return result
+
+
+# Test cases
+if __name__ == "__main__":
+    # Test 1: Mixed nesting levels
+    assert flatten([1, [2, [3, 4], 5], [6, 7]]) == [1, 2, 3, 4, 5, 6, 7]
+    print("✓ Test 1 passed: flatten([1, [2, [3, 4], 5], [6, 7]]) == [1, 2, 3, 4, 5, 6, 7]")
+    
+    # Test 2: Empty list
+    assert flatten([]) == []
+    print("✓ Test 2 passed: flatten([]) == []")
+    
+    # Test 3: Deeply nested list
+    assert flatten([[[[1]]]]) == [1]
+    print("✓ Test 3 passed: flatten([[[[1]]]]) == [1]")
+```
+
+**How it works:**
+1. Iterate through each item in the input list
+2. If the item is a list, recursively flatten it and extend the result
+3. Otherwise, append the item directly to the result
+4. Return the flattened result</pre>
+          <p>From the <a href="https://github.com/parsamivehchi/tps.sh/blob/88541d0/dashboard/public/data/dashboard_data.json">results file of the February 26 run</a>, prompt sq_flatten_list.</p>
+        </details>
+      </div>
+    </section>
+
     <!-- WHAT IT MEASURES -->
     <section class="section" id="measures">
       <div class="container">
-        <div class="slabel">// what it measures</div>
-        <h2>Three axes, one run</h2>
-        <div class="grid3">
-          <div class="mcard">
-            <div class="ic">01</div>
+        <h2>What it measures</h2>
+        <ul class="measures">
+          <li>
             <h3>Speed</h3>
-            <p>Tokens per second for sustained generation, plus time to first token for how quickly a model starts answering.</p>
-            <div class="stat">169.7 tok/s fastest · 0.5s best TTFT</div>
-          </div>
-          <div class="mcard">
-            <div class="ic">02</div>
+            <p>Tokens per second while writing, and the wait before the first token.</p>
+            <p class="fig"><b>169.7 <small>tok/s</small></b> <span>fastest; shortest wait 0.5 s</span></p>
+          </li>
+          <li>
             <h3>Quality</h3>
-            <p>Every output is scored by Claude Sonnet 4.6 on correctness (40%), completeness (35%), and clarity (25%).</p>
-            <div class="stat">8.65 / 10 top quality</div>
-          </div>
-          <div class="mcard">
-            <div class="ic">03</div>
+            <p>Claude Sonnet 4.6 scores each output: correctness 40%, completeness 35%, clarity 25%.</p>
+            <p class="fig"><b>8.65 <small>/ 10</small></b> <span>top score</span></p>
+          </li>
+          <li>
             <h3>Cost</h3>
-            <p>Dollar cost of the cloud calls and the judging pass. Local models running through Ollama are free.</p>
-            <div class="stat">$3.95 total · $2.69 run + $1.26 judge</div>
-          </div>
-        </div>
+            <p>The cloud calls and the judging pass. Local models running through Ollama are free.</p>
+            <p class="fig"><b>$3.95</b> <span>$2.69 run + $1.26 judging</span></p>
+          </li>
+        </ul>
       </div>
     </section>
 
     <!-- HOW IT WORKS -->
     <section class="section" id="how">
       <div class="container">
-        <div class="slabel">// how it works</div>
-        <h2>Prompt bank to reports, one pipeline</h2>
+        <h2>How it works</h2>
         <p class="sub">A Python package (llm_bench) runs the same 21 prompts against every model, hands the outputs to a Claude judge, and generates Word, PowerPoint, web, and dashboard reports.</p>
-        <div class="flow">
-          <div class="flow-step"><div class="n">input</div><div class="t">Prompt bank</div><div class="d">21 YAML prompts, 7 categories</div></div>
-          <div class="flow-arrow">&rarr;</div>
-          <div class="flow-step"><div class="n">runner</div><div class="t">Executor</div><div class="d">runs all models, captures metrics</div></div>
-          <div class="flow-arrow">&rarr;</div>
-          <div class="flow-step"><div class="n">adapters</div><div class="t">Ollama + Anthropic</div><div class="d">4 local, 3 cloud</div></div>
-          <div class="flow-arrow">&rarr;</div>
-          <div class="flow-step"><div class="n">judge</div><div class="t">Claude Sonnet</div><div class="d">weighted quality scoring</div></div>
-          <div class="flow-arrow">&rarr;</div>
-          <div class="flow-step"><div class="n">output</div><div class="t">Reports</div><div class="d">docx, pptx, web, React dashboard</div></div>
-        </div>
+        <ol class="flow">
+          <li><h3>Prompt bank</h3><p>21 YAML prompts, 7 categories</p></li>
+          <li><h3>Executor</h3><p>Runs all models, captures metrics</p></li>
+          <li><h3>Ollama + Anthropic</h3><p>4 local models, 3 cloud</p></li>
+          <li><h3>Claude Sonnet</h3><p>Weighted quality scoring</p></li>
+          <li><h3>Reports</h3><p>docx, pptx, web, React dashboard</p></li>
+        </ol>
       </div>
     </section>
 
     <!-- PROMPT CATEGORIES -->
     <section class="section" id="categories">
       <div class="container">
-        <div class="slabel">// prompt categories</div>
         <h2>Seven categories, three prompts each</h2>
         <p class="sub">Each model runs all 21 prompts, so 7 models produce 147 tests total.</p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>Category</th><th>File</th><th>What it tests</th></tr></thead>
+            <thead><tr><th scope="col">Category</th><th scope="col">What it tests</th></tr></thead>
             <tbody>
-              <tr><td>Code Generation</td><td><span class="file">code_generation.yaml</span></td><td>Write new code from specifications</td></tr>
-              <tr><td>Debugging &amp; Reasoning</td><td><span class="file">debugging_reasoning.yaml</span></td><td>Find and fix bugs, trace logic</td></tr>
-              <tr><td>Refactoring</td><td><span class="file">refactoring.yaml</span></td><td>Improve existing code structure</td></tr>
-              <tr><td>Explanation &amp; Teaching</td><td><span class="file">explanation_teaching.yaml</span></td><td>Explain concepts clearly</td></tr>
-              <tr><td>Short Quick Tasks</td><td><span class="file">short_quick.yaml</span></td><td>Fast utility operations</td></tr>
-              <tr><td>Long Complex Research</td><td><span class="file">long_complex.yaml</span></td><td>Deep architecture and research tasks</td></tr>
-              <tr><td>Tool Calling / Agentic</td><td><span class="file">tool_calling.yaml</span></td><td>Agentic tool use patterns</td></tr>
+              <tr><th scope="row">Code Generation<span class="file">code_generation.yaml</span></th><td>Write new code from specifications</td></tr>
+              <tr><th scope="row">Debugging &amp; Reasoning<span class="file">debugging_reasoning.yaml</span></th><td>Find and fix bugs, trace logic</td></tr>
+              <tr><th scope="row">Refactoring<span class="file">refactoring.yaml</span></th><td>Improve existing code structure</td></tr>
+              <tr><th scope="row">Explanation &amp; Teaching<span class="file">explanation_teaching.yaml</span></th><td>Explain concepts clearly</td></tr>
+              <tr><th scope="row">Short Quick Tasks<span class="file">short_quick.yaml</span></th><td>Fast utility operations</td></tr>
+              <tr><th scope="row">Long Complex Research<span class="file">long_complex.yaml</span></th><td>Deep architecture and research tasks</td></tr>
+              <tr><th scope="row">Tool Calling / Agentic<span class="file">tool_calling.yaml</span></th><td>Agentic tool use patterns</td></tr>
             </tbody>
           </table>
         </div>
@@ -194,15 +269,14 @@
     <!-- INSTALL / RUN -->
     <section class="section" id="run">
       <div class="container">
-        <div class="slabel">// install and run</div>
         <h2>Clone it, run your own numbers</h2>
-        <p class="sub">Set ANTHROPIC_API_KEY for the cloud models and start `ollama serve` for the local ones. Then run the benchmark.</p>
+        <p class="sub">Set ANTHROPIC_API_KEY for the cloud models and start <code>ollama serve</code> for the local ones. Then run the benchmark.</p>
         <div class="codeblock">
           <div class="cb-bar">
             <span class="cb-title">bash</span>
-            <button class="copy-btn" data-copy="install">Copy</button>
+            <button type="button" class="copy-btn" data-copy="install">Copy</button>
           </div>
-          <pre><code id="install"><span class="cm"># Clone</span>
+          <pre tabindex="0" role="region" aria-label="Install and run commands"><code id="install"><span class="cm"># Clone</span>
 git clone https://github.com/parsamivehchi/tps.sh.git
 cd tps.sh
 
@@ -221,25 +295,16 @@ ollama serve
 python -m llm_bench run</code></pre>
         </div>
 
-        <div class="slabel" style="margin-top:var(--s5)">// requirements</div>
-        <div class="reqs">
-          <span class="req">Python <span class="m">3.12+</span></span>
-          <span class="req">Ollama <span class="m">local models</span></span>
-          <span class="req">Anthropic API key <span class="m">cloud models</span></span>
-          <span class="req">Apple Silicon <span class="m">M2 Max 32GB used</span></span>
-          <span class="req">Node / Bun <span class="m">optional, dashboard</span></span>
-        </div>
+        <h3 class="need-title">Requirements</h3>
+        <p class="sub">Python 3.12+, Ollama for the local models, an Anthropic API key for the cloud models, and Node or Bun only for the dashboard. The published run used an Apple Silicon M2 Max with 32GB.</p>
       </div>
     </section>
 
     <!-- LICENSE -->
     <section class="section" id="license">
       <div class="container">
-        <div class="license">
-          <div class="lk">// license</div>
-          <h3>PolyForm Noncommercial 1.0.0</h3>
-          <p>Free for personal and non-commercial use. See the <a href="https://github.com/parsamivehchi/tps.sh/blob/main/LICENSE">full license</a> for the exact terms. Licensor: Parsa Mivehchi.</p>
-        </div>
+        <h2>PolyForm Noncommercial 1.0.0</h2>
+        <p class="sub license">Free for personal and non-commercial use. See the <a href="https://github.com/parsamivehchi/tps.sh/blob/main/LICENSE">full license</a> for the exact terms. Licensor: Parsa Mivehchi.</p>
       </div>
     </section>
   </main>
@@ -279,6 +344,81 @@ python -m llm_bench run</code></pre>
         }
         mark();
       });
+      // The same answer written at two measured speeds. Time based, so a background tab catches up.
+      (function () {
+        var live = document.querySelector('.speed-live');
+        if (!live) return;
+        var tokens = Number(live.querySelector('.lanes').getAttribute('data-tokens'));
+        var text = document.getElementById('answer').textContent;
+        var go = live.querySelector('.speed-go');
+        var said = live.querySelector('[role="status"]');
+        var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+        var frame = 0, pressed = -Infinity;
+        function secs(v) { return v < 10 ? v.toFixed(1) : String(Math.round(v)); }
+        var lanes = Array.prototype.map.call(live.querySelectorAll('.lane'), function (el) {
+          return {
+            el: el, pick: el.querySelector('select'), out: el.querySelector('.lane-out'),
+            bar: el.querySelector('.lane-bar i'), status: el.querySelector('.lane-status')
+          };
+        });
+        function chosen(lane) { return lane.pick.options[lane.pick.selectedIndex]; }
+        function rest(lane) {
+          var o = chosen(lane), tps = Number(o.getAttribute('data-tps'));
+          lane.el.className = 'lane ' + o.getAttribute('data-kind');
+          lane.el.querySelector('.lane-speed b').textContent = o.getAttribute('data-tps');
+          lane.el.querySelector('.lane-wait b').textContent = o.getAttribute('data-ttft') + ' s';
+          lane.status.textContent = 'Would take ' + secs(tokens / tps) + ' s to write this answer.';
+          lane.out.textContent = '';
+          lane.bar.style.transform = 'scaleX(0)';
+          lane.done = false;
+        }
+        function reset() {
+          cancelAnimationFrame(frame);
+          frame = 0;
+          go.textContent = 'Write both';
+          said.textContent = '';
+          lanes.forEach(rest);
+        }
+        function play() {
+          reset();
+          go.textContent = 'Stop';
+          var start = performance.now();
+          function step(now) {
+            var t = Math.max(0, now - start) / 1000, running = false;
+            lanes.forEach(function (lane) {
+              if (lane.done) return;
+              var tps = Number(chosen(lane).getAttribute('data-tps'));
+              var part = Math.min(1, t * tps / tokens);
+              lane.out.textContent = text.slice(0, Math.floor(text.length * part));
+              lane.out.scrollTop = lane.out.scrollHeight;
+              lane.bar.style.transform = 'scaleX(' + part + ')';
+              if (part < 1) {
+                running = true;
+                lane.status.textContent = Math.floor(tokens * part) + ' of ' + tokens + ' tokens, ' + secs(t) + ' s';
+              } else {
+                lane.done = true;
+                lane.status.textContent = 'Done: ' + tokens + ' tokens in ' + secs(tokens / tps) + ' s.';
+                var news = chosen(lane).text + ' finished in ' + secs(tokens / tps) + ' seconds. ';
+                if (said.textContent.indexOf(news) < 0) said.textContent += news;
+              }
+            });
+            if (running) frame = requestAnimationFrame(step);
+            else { frame = 0; go.textContent = 'Write again'; }
+          }
+          frame = requestAnimationFrame(step);
+        }
+        go.addEventListener('click', function (e) {
+          // The second half of a double tap does not undo the first.
+          if (e.timeStamp - pressed < 400) return;
+          pressed = e.timeStamp;
+          if (frame) reset(); else play();
+        });
+        lanes.forEach(function (lane) { lane.pick.addEventListener('change', reset); });
+        if (still.addEventListener) still.addEventListener('change', reset);
+        reset();
+        live.hidden = false;
+        document.documentElement.classList.add('has-speed');
+      })();
       // Copy buttons
       document.querySelectorAll('.copy-btn').forEach(function (b) {
         b.addEventListener('click', function () {
