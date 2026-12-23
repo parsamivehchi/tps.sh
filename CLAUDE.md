@@ -23,6 +23,8 @@ Python 3.12+ CLI (anthropic, typer, rich) in `llm_bench/` plus a React dashboard
 ## Invariants
 - `.pii-scanignore` exempts the benchmark corpus (`dashboard/public/data/dashboard_data.json`, `llm_bench/prompts/bank/`) because raw LLM outputs contain example emails and IPs used to test regex validators (commit 9e059b3). Do not re-litigate in a public-demo scan; the denylist still applies.
 
+- The page's figures and the answer in its speed part come from run `combined_full` as committed in `88541d0`. `dashboard/public/data/dashboard_data.json` now holds a later run, so do not copy numbers from the working file; `tests/test_site.py` reads the published one with `git show` (needs full history).
+
 ## Project conventions
 Follow [universal conventions](~/.claude/conventions/universal.md).
 
