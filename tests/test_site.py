@@ -127,6 +127,14 @@ class PublishedNumbers(unittest.TestCase):
                              {n: (v["tps"], v["ttft"]) for n, v in figures().items()})
             self.assertEqual([n for _, _, sel, n in options if sel], [chosen])
 
+    def test_a_menu_the_browser_restores_cannot_disagree_with_its_figures(self):
+        # On Back the browser puts the chosen model back after the script has written the
+        # figures, and fires no change event.
+        menus = re.findall(r"<select\b[^>]*>", PAGE)
+        self.assertEqual(len(menus), 2)
+        for menu in menus:
+            self.assertIn('autocomplete="off"', menu)
+
     def test_speed_part_types_a_real_answer(self):
         row = demo_row()
         self.assertEqual(html.unescape(first(r'<pre id="answer"[^>]*>(.*?)</pre>')), row["output"].rstrip())
