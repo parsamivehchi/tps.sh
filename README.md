@@ -1,23 +1,31 @@
-# tps.sh
+<p align="center">
+  <a href="https://mivehchi.app/tps"><picture><source media="(prefers-color-scheme: dark) and (min-width: 601px)" srcset="docs/readme/hero-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/readme/hero-phone-light.svg"><img alt="tps.sh: local models against the Claude API, measured in tokens per second. Fastest local: 48.8 tok/s. Run: February 26, 2026. Machine: M2 Max, 32 GB. Licence: PolyForm NC 1.0.0." src="docs/readme/hero-light.svg"></picture></a>
+</p>
 
-**Tokens Per Second — LLM Benchmark**
-
-![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue?logo=python&logoColor=white)
-![Models](https://img.shields.io/badge/models-7-green)
-![Tests](https://img.shields.io/badge/tests-147-cyan)
-![Apple Silicon](https://img.shields.io/badge/Apple_Silicon-M2_Max-black?logo=apple)
-
-Benchmark local Ollama models against Claude API on Apple Silicon. Measures speed (tokens/sec, TTFT), quality (scored by Claude Sonnet), and cost across 21 coding prompts in 7 categories.
-
-**[View the live site](https://tps.sh)** · **[Interactive Results](https://tps.sh/comparison/)** · **[Hardware Guide](https://tps.sh/comparison/hardware.html)**
+tps.sh is a Python harness that runs local [Ollama](https://ollama.com) models and the Claude API on the same 21 coding prompts, then compares tokens per second, time to first token, quality and cost. The results page is at **[mivehchi.app/tps](https://mivehchi.app/tps)** (also served at [tps.sh](https://tps.sh)).
 
 <p align="center">
-  <a href="https://tps.sh">
-    <img src="docs/assets/screenshot.png" alt="tps.sh Landing Page" width="720">
-  </a>
+  <a href="https://mivehchi.app/tps"><picture><source media="(prefers-color-scheme: dark) and (min-width: 1280px)" srcset="docs/readme/card-results-dark.svg"><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/readme/card-results-phone-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/readme/card-results-mid-dark.svg"><source media="(max-width: 600px)" srcset="docs/readme/card-results-phone-light.svg"><source media="(max-width: 1279px)" srcset="docs/readme/card-results-mid-light.svg"><img alt="The results: Seven models with their speed, quality and cost. Web page. Open." src="docs/readme/card-results-light.svg"></picture></a>
+  <a href="https://mivehchi.app/tps#speed"><picture><source media="(prefers-color-scheme: dark) and (min-width: 1280px)" srcset="docs/readme/card-speeds-dark.svg"><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/readme/card-speeds-phone-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/readme/card-speeds-mid-dark.svg"><source media="(max-width: 600px)" srcset="docs/readme/card-speeds-phone-light.svg"><source media="(max-width: 1279px)" srcset="docs/readme/card-speeds-mid-light.svg"><img alt="Two speeds: One real answer, written at two measured speeds. Demo. Watch." src="docs/readme/card-speeds-light.svg"></picture></a>
+  <a href="#run-it"><picture><source media="(prefers-color-scheme: dark) and (min-width: 1280px)" srcset="docs/readme/card-run-dark.svg"><source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="docs/readme/card-run-phone-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/readme/card-run-mid-dark.svg"><source media="(max-width: 600px)" srcset="docs/readme/card-run-phone-light.svg"><source media="(max-width: 1279px)" srcset="docs/readme/card-run-mid-light.svg"><img alt="Run it: The same prompts on your own machine. Python 3.12+. Steps." src="docs/readme/card-run-light.svg"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://mivehchi.app/tps">Results</a> ·
+  <a href="https://mivehchi.app/tps#speed">Two speeds</a> ·
+  <a href="#run-it">Run it</a> ·
+  <a href="docs/cli.md">CLI</a> ·
+  <a href="docs/architecture.md">How it is built</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a>
+</p>
+
+<p align="center">
+  <a href="https://mivehchi.app/tps"><picture><source media="(prefers-color-scheme: dark) and (min-width: 601px)" srcset="docs/readme/strip-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/readme/strip-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/readme/strip-phone-light.svg"><img alt="169.7: tok/s, Claude Haiku 4.5, the fastest of the seven. 48.8: tok/s, qwen3-coder, the fastest local model. 147: tests: 7 models on 21 coding prompts. $3.95: cloud calls and judging; local models cost nothing" src="docs/readme/strip-light.svg"></picture></a>
 </p>
 
 ## Results
+
+One run on February 26, 2026, on an Apple Silicon M2 Max with 32 GB: 7 models, 21 prompts, 147 tests.
 
 | Model | Type | TPS | TTFT | Avg Time | Quality | Cost |
 |-------|------|----:|-----:|---------:|--------:|-----:|
@@ -29,104 +37,67 @@ Benchmark local Ollama models against Claude API on Apple Silicon. Measures spee
 | deepseek-r1:14b | Local | 14.6 | 70.2s | 137.0s | 5.89/10 | Free |
 | glm-4.7-flash (~9B) | Local | 10.2 | 54.8s | 229.5s | 5.30/10 | Free |
 
-## Quick Start
+glm-4.7-flash returned nothing on 8 of the 21 prompts. Its averages count those as zero for speed.
+
+The [results file in the dashboard](dashboard/public/data/dashboard_data.json) now holds a later run (April 2026, 8 models). The file behind this table is [the February 26 version](https://github.com/parsamivehchi/tps.sh/blob/88541d0/dashboard/public/data/dashboard_data.json).
+
+<p align="center">
+  <a href="https://mivehchi.app/tps"><picture><source media="(prefers-color-scheme: dark) and (min-width: 601px)" srcset="docs/readme/results-dark.svg"><source media="(prefers-color-scheme: dark)" srcset="docs/readme/results-phone-dark.svg"><source media="(max-width: 600px)" srcset="docs/readme/results-phone-light.svg"><img alt="Bar chart from the tps.sh results page, tokens per second in the February 26, 2026 run: Claude Haiku 4.5 169.7, Claude Sonnet 4.6 77.7, Claude Opus 4.6 76.6, qwen3-coder 48.8, qwen2.5-coder:14b 15.6, deepseek-r1:14b 14.6, glm-4.7-flash 10.2" src="docs/readme/results-light.svg"></picture></a>
+</p>
+
+## What the run showed
+
+- **Cloud led on quality.** All three Claude models scored 8.25 or higher. Opus (8.65) was barely ahead of Sonnet (8.59), and Sonnet cost 63% as much.
+- **Haiku was fastest.** 169.7 tok/s, 3.5 times qwen3-coder, scoring 8.25 against Opus at 8.65 for 19% of the cost.
+- **The mixture-of-experts model led locally.** qwen3-coder (30B MoE) ran 3.1 times faster than qwen2.5-coder (14B dense) with about twice the parameters.
+- **Total cost was $3.95:** $2.69 for the cloud run and $1.26 for judging. Local models cost nothing per call.
+
+## Run it
+
+You need Python 3.12 or newer. Local models need [Ollama](https://ollama.com); cloud models and quality scoring need an Anthropic API key, and those calls are billed to you.
 
 ```bash
-# Clone
 git clone https://github.com/parsamivehchi/tps.sh.git
 cd tps.sh
-
-# Install dependencies
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+python -m llm_bench cost-estimate    # prices a full run, calls nothing
+```
 
-# Configure API key (for cloud models)
+Then add your key, start Ollama, pull the models you want and run them:
+
+```bash
 echo "ANTHROPIC_API_KEY=sk-ant-..." > .env
-
-# Start Ollama (for local models)
-ollama serve
-
-# Run benchmarks
-python -m llm_bench run
-
-# Score outputs
+ollama serve                         # in its own terminal
+ollama pull qwen3-coder:latest
+python -m llm_bench run -m qwen3-coder
+python -m llm_bench list-runs        # shows the run id
 python -m llm_bench judge <run_id>
-
-# Generate reports
+python -m llm_bench analyze <run_id>
 python -m llm_bench report <run_id>
 ```
 
-## Architecture
-
-```
-                    ┌─────────────────┐
-                    │   Prompt Bank    │
-                    │  21 YAML prompts │
-                    │  7 categories    │
-                    └────────┬────────┘
-                             │
-                    ┌────────▼────────┐
-                    │     Runner      │
-              ┌─────┤  Execute against├─────┐
-              │     │   all models    │     │
-              │     └─────────────────┘     │
-      ┌───────▼───────┐           ┌────────▼────────┐
-      │    Ollama      │           │  Anthropic API   │
-      │  (4 local)     │           │  (3 cloud)       │
-      └───────┬───────┘           └────────┬────────┘
-              │     ┌─────────────────┐     │
-              └─────►     Judge       ◄─────┘
-                    │ Claude Sonnet   │
-                    │ Quality Scoring │
-                    └────────┬────────┘
-                             │
-              ┌──────────────┼──────────────┐
-              │              │              │
-      ┌───────▼──────┐ ┌────▼─────┐ ┌─────▼──────┐
-      │   Reports    │ │Dashboard │ │  Website   │
-      │ .docx .pptx  │ │  React   │ │ Chart.js   │
-      └──────────────┘ └──────────┘ └────────────┘
-```
-
-### Modules
-
-| Module | Path | Purpose |
-|--------|------|---------|
-| CLI | `llm_bench/cli.py` | Typer CLI with 8 commands |
-| Config | `llm_bench/config.py` | Model definitions, categories, constants |
-| Prompts | `llm_bench/prompts/` | YAML prompt bank loader |
-| Models | `llm_bench/models/` | Ollama + Anthropic adapters |
-| Runner | `llm_bench/runner/` | Benchmark executor with metrics |
-| Judge | `llm_bench/judge/` | Claude-based quality scoring |
-| Analysis | `llm_bench/analysis/` | Rankings and statistical analysis |
-| Reports | `llm_bench/reports/` | Word, PPTX, hardware report generators |
-| Export | `llm_bench/export/` | Dashboard JSON export |
-| Hardware | `llm_bench/hardware/` | GPU/thermal/power monitoring |
-
-## CLI Commands
+`run` with no `-m` now runs every model in [`llm_bench/config.py`](llm_bench/config.py): 12, including five local models added after the February run. For the seven in the table:
 
 ```bash
-# Run benchmarks
-python -m llm_bench run                              # All models, all categories
-python -m llm_bench run -m qwen3-coder               # Single model
-python -m llm_bench run -c code_generation            # Single category
-python -m llm_bench run --hardware-metrics            # With GPU/thermal capture
-python -m llm_bench run --no-cache                    # Skip cached cloud results
-
-# Post-processing
-python -m llm_bench judge <run_id>                    # Quality scoring via Claude Sonnet
-python -m llm_bench analyze <run_id>                  # Generate analysis + rankings
-python -m llm_bench report <run_id>                   # Word + PowerPoint reports
-python -m llm_bench export <run_id>                   # Dashboard-ready JSON
-
-# Utilities
-python -m llm_bench hardware-report                   # Hardware infrastructure guide
-python -m llm_bench cost-estimate                     # Estimate cost for a full run
-python -m llm_bench list-runs                         # List all benchmark runs
+python -m llm_bench run -m qwen3-coder -m qwen2.5-coder:14b -m deepseek-r1:14b -m glm-4.7-flash \
+  -m "Claude Haiku 4.5" -m "Claude Sonnet 4.6" -m "Claude Opus 4.6"
 ```
 
-## Prompt Categories
+Your numbers will differ with your hardware, Ollama version and model versions. All commands and options are in [docs/cli.md](docs/cli.md).
+
+## What it measures
+
+Speed (tokens per second and time to first token), total time, dollar cost, and a quality score. Claude Sonnet 4.6 scores each output:
+
+| Criterion | Weight | Description |
+|-----------|--------|-------------|
+| Correctness | 40% | Does the code work? Is it logically sound? |
+| Completeness | 35% | Does it fully address the prompt? |
+| Clarity | 25% | Is it well-structured and readable? |
+
+## Prompt categories
 
 | Category | File | Description |
 |----------|------|-------------|
@@ -138,77 +109,17 @@ python -m llm_bench list-runs                         # List all benchmark runs
 | Long Complex Research | `long_complex.yaml` | Deep architecture and research tasks |
 | Tool Calling / Agentic | `tool_calling.yaml` | Agentic tool use patterns |
 
-3 prompts per category = 21 total. Each model runs all 21 = 147 tests.
+3 prompts per category, 21 in all.
 
-## Key Findings
+## What it does not do
 
-- **Cloud wins on quality** — All Claude models score 8.25+. Opus (8.65) barely edges Sonnet (8.59), making Sonnet the smart buy at 63% the cost.
-- **Haiku is the speed king** — 169.7 tok/s, 3.5x faster than qwen3-coder, with near-Opus quality (8.25 vs 8.65) at 19% the cost.
-- **MoE dominates local** — qwen3-coder (30B MoE) runs 3.1x faster than qwen2.5-coder (14B dense) despite being 2x the parameters. MoE activates fewer params per token.
-- **Bias caveat** — 62/147 scores involve Claude judging Claude. Flagged in all reports but may inflate cloud scores.
-- **Total cost: $3.95** — Cloud run $2.69 + quality judging $1.26. Local models cost nothing.
+- It does not give an unbiased quality score. Claude judges Claude: 62 of the 143 scored outputs in the February run. These are flagged in the reports and may favour the cloud models.
+- It does not repeat tests. The table is one pass of each prompt per model, so it shows no spread.
+- It does not rank models beyond these 21 coding prompts, or hardware beyond the machine you run it on.
+- It does not run cloud models other than Claude, or local models other than through Ollama.
 
-## Generated Reports
+## Licence and contributing
 
-| File | Type | Content |
-|------|------|---------|
-| `reports/llm_bench_report_combined_full.docx` | Word | Full 7-model benchmark report |
-| `reports/llm_bench_presentation_combined_full.pptx` | PPTX | Presentation with charts |
-| `reports/model_comparison_20260226.pptx` | PPTX | 11-slide comparison deck |
-| `reports/on_premise_llm_guide.docx` | Word | Hardware infrastructure guide |
-| `reports/on_premise_llm_infrastructure.pptx` | PPTX | Hardware infrastructure deck |
-| `docs/comparison/index.html` | Web | Interactive benchmark comparison |
-| `docs/comparison/hardware.html` | Web | Hardware comparison + calculators |
-| `dashboard/dist/` | React | Full dashboard with Recharts |
+[PolyForm Noncommercial 1.0.0](LICENSE): free for personal and other noncommercial use. It is source-available, not an open source licence. For commercial use, [get in touch](https://mivehchi.app/contact). Issues and pull requests: see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Project Structure
-
-```
-tps.sh/
-├── llm_bench/               # Python package
-│   ├── cli.py               # Typer CLI (8 commands)
-│   ├── config.py             # Models, categories, constants
-│   ├── models/               # Ollama + Anthropic adapters
-│   ├── prompts/bank/         # 7 YAML prompt files (21 prompts)
-│   ├── runner/               # Benchmark executor + metrics
-│   ├── judge/                # Quality scoring via Claude Sonnet
-│   ├── analysis/             # Rankings + statistical analysis
-│   ├── reports/              # Word, PPTX, hardware report generators
-│   ├── export/               # Dashboard JSON export
-│   └── hardware/             # GPU/thermal/power monitoring
-├── dashboard/                # React + Vite + Recharts dashboard
-├── docs/comparison/          # Interactive comparison website (Chart.js)
-│   ├── index.html            # Benchmark results (Phase 1)
-│   └── hardware.html         # Hardware guide (Phase 2)
-├── data/
-│   ├── results/              # Raw benchmark results per run
-│   ├── scored/               # Quality-scored results
-│   └── exports/              # Dashboard JSON exports
-├── reports/                  # Generated .docx and .pptx files
-├── docs/                     # GitHub Pages site
-└── .env                      # Anthropic API key (not committed)
-```
-
-## Requirements
-
-- Python 3.12+
-- [Ollama](https://ollama.com) (for local models)
-- Anthropic API key (for cloud models)
-- Apple Silicon recommended (M2 Max 32GB used for benchmarks)
-- Node.js / Bun (optional, for dashboard build)
-
-## Quality Scoring
-
-Each output is scored by Claude Sonnet 4.6 on three weighted criteria:
-
-| Criterion | Weight | Description |
-|-----------|--------|-------------|
-| Correctness | 40% | Does the code work? Is it logically sound? |
-| Completeness | 35% | Does it fully address the prompt? |
-| Clarity | 25% | Is it well-structured and readable? |
-
-Scores where Claude judges its own outputs are flagged for potential bias.
-
-## Related
-
-**[LLM-Setup-Kit-for-Mac](https://github.com/parsamivehchi/LLM-Setup-Kit-for-Mac)** — The dev environment this was built on. Full macOS migration kit with Brewfile, Ollama, Ghostty, Starship, and 17-phase automated setup.
+Related: [mac-dev-setup](https://github.com/parsamivehchi/mac-dev-setup), a setup kit for Apple Silicon Macs.
