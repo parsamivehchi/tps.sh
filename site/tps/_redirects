@@ -1,5 +1,0 @@
-# /404 would otherwise serve the not-found page with status 200. Unknown paths still get a real 404.
-/404 / 302
-/404.html / 302
-/tps/404 /tps/ 302
-/tps/404.html /tps/ 302

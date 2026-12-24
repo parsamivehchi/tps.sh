@@ -1,0 +1,10 @@
+---
+// Lucide (ISC), inlined at build.
+const icons = import.meta.glob('/node_modules/lucide-static/icons/{play,pause,rotate-ccw,monitor,sun,moon,copy,arrow-up-right}.svg', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const { name } = Astro.props;
+// Only the outer tag loses its fixed size: the shapes inside have widths of their own.
+const svg = icons[`/node_modules/lucide-static/icons/${name}.svg`]
+  .replace(/<!--[\s\S]*?-->/, '')
+  .replace(/<svg[^>]*>/, (tag) => tag.replace(/\s(width|height)="[^"]*"/g, '').replace('class="', 'class="ic ').replace('<svg', '<svg aria-hidden="true" focusable="false"'));
+---
+<Fragment set:html={svg} />

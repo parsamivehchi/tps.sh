@@ -12,3 +12,7 @@ dashboard/node_modules/
 dashboard/dist/
 dashboard/.vite/
 .DS_Store
+
+web/node_modules/
+web/dist/
+web/.astro/
