@@ -1,0 +1,17 @@
+{
+  "name": "tps-sh-page",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.23.4" },
+  "scripts": {
+    "data": "node scripts/extract.mjs",
+    "build": "astro build && node scripts/postbuild.mjs",
+    "dev": "astro dev",
+    "check:pages": "node scripts/check.mjs"
+  },
+  "dependencies": {
+    "astro": "7.5.3",
+    "lucide-static": "1.96.0"
+  },
+  "allowScripts": { "esbuild@0.28.2": true, "fsevents@2.3.3": true }
+}

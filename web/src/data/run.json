@@ -1,0 +1,128 @@
+{
+ "source": "dashboard/public/data/dashboard_data.json at 88541d0, run combined_full",
+ "commit": "88541d0",
+ "day": "February 26, 2026",
+ "tests": 147,
+ "prompts": 21,
+ "categories": [
+  "Code Generation",
+  "Debugging & Reasoning",
+  "Short Quick Tasks",
+  "Long Complex Research",
+  "Refactoring",
+  "Explanation & Teaching",
+  "Tool Calling / Agentic"
+ ],
+ "perCategory": 3,
+ "cost": {
+  "run": "2.69",
+  "judging": "1.26",
+  "total": "3.95"
+ },
+ "answer": {
+  "prompt": "sq_flatten_list",
+  "tokens": 355,
+  "text": "```python\ndef flatten(lst):\n    \"\"\"Recursively flattens an arbitrarily nested list.\"\"\"\n    result = []\n    for item in lst:\n        if isinstance(item, list):\n            result.extend(flatten(item))\n        else:\n            result.append(item)\n    return result\n\n\n# Test cases\nif __name__ == \"__main__\":\n    # Test 1: Mixed nesting levels\n    assert flatten([1, [2, [3, 4], 5], [6, 7]]) == [1, 2, 3, 4, 5, 6, 7]\n    print(\"✓ Test 1 passed: flatten([1, [2, [3, 4], 5], [6, 7]]) == [1, 2, 3, 4, 5, 6, 7]\")\n    \n    # Test 2: Empty list\n    assert flatten([]) == []\n    print(\"✓ Test 2 passed: flatten([]) == []\")\n    \n    # Test 3: Deeply nested list\n    assert flatten([[[[1]]]]) == [1]\n    print(\"✓ Test 3 passed: flatten([[[[1]]]]) == [1]\")\n```\n\n**How it works:**\n1. Iterate through each item in the input list\n2. If the item is a list, recursively flatten it and extend the result\n3. Otherwise, append the item directly to the result\n4. Return the flattened result"
+ },
+ "models": [
+  {
+   "name": "Claude Haiku 4.5",
+   "kind": "cloud",
+   "type": "Cloud",
+   "tps": "169.7",
+   "ttft": "0.5",
+   "quality": "8.25",
+   "cost": "0.28",
+   "empty": 0,
+   "scored": 20,
+   "selfJudged": 20,
+   "ttftAnswered": "0.5",
+   "tpsAnswered": "169.7"
+  },
+  {
+   "name": "Claude Sonnet 4.6",
+   "kind": "cloud",
+   "type": "Cloud",
+   "tps": "77.7",
+   "ttft": "1.0",
+   "quality": "8.59",
+   "cost": "0.93",
+   "empty": 0,
+   "scored": 21,
+   "selfJudged": 21,
+   "ttftAnswered": "1.0",
+   "tpsAnswered": "77.7"
+  },
+  {
+   "name": "Claude Opus 4.6",
+   "kind": "cloud",
+   "type": "Cloud",
+   "tps": "76.6",
+   "ttft": "1.8",
+   "quality": "8.65",
+   "cost": "1.48",
+   "empty": 0,
+   "scored": 21,
+   "selfJudged": 21,
+   "ttftAnswered": "1.8",
+   "tpsAnswered": "76.6"
+  },
+  {
+   "name": "qwen3-coder",
+   "kind": "local",
+   "type": "30B MoE",
+   "tps": "48.8",
+   "ttft": "1.1",
+   "quality": "7.48",
+   "cost": "0.00",
+   "empty": 0,
+   "scored": 20,
+   "selfJudged": 0,
+   "ttftAnswered": "1.1",
+   "tpsAnswered": "48.8"
+  },
+  {
+   "name": "qwen2.5-coder:14b",
+   "kind": "local",
+   "type": "14B dense",
+   "tps": "15.6",
+   "ttft": "1.5",
+   "quality": "6.64",
+   "cost": "0.00",
+   "empty": 0,
+   "scored": 20,
+   "selfJudged": 0,
+   "ttftAnswered": "1.5",
+   "tpsAnswered": "15.6"
+  },
+  {
+   "name": "deepseek-r1:14b",
+   "kind": "local",
+   "type": "14B dense",
+   "tps": "14.6",
+   "ttft": "70.2",
+   "quality": "5.89",
+   "cost": "0.00",
+   "empty": 0,
+   "scored": 20,
+   "selfJudged": 0,
+   "ttftAnswered": "70.2",
+   "tpsAnswered": "14.6"
+  },
+  {
+   "name": "glm-4.7-flash",
+   "kind": "local",
+   "type": "~9B dense",
+   "tps": "10.2",
+   "ttft": "54.8",
+   "quality": "5.30",
+   "cost": "0.00",
+   "empty": 8,
+   "scoreEmpty": "1.0",
+   "scored": 21,
+   "selfJudged": 0,
+   "ttftAnswered": "88.5",
+   "tpsAnswered": "16.4"
+  }
+ ]
+}

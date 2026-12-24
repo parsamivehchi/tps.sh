@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+// The same file answers at tps.sh and under /tps/ on mivehchi.app, so its links are full addresses.
+const home = 'https://mivehchi.app/tps';
+---
+<Base title="Page not found - tps.sh">
+  <a slot="name" class="mark" href={home}>tps<i>.</i>sh</a>
+  <section class="nf wrap">
+    <p class="code" aria-hidden="true">404</p>
+    <h1>Page not found</h1>
+    <p class="lede">That page does not exist. The benchmark is one page, so it is easy to find.</p>
+    <ul class="links">
+      <li><a href={home}>Back to tps.sh</a></li>
+      <li><a href={`${home}#results`}>Results</a></li>
+      <li><a href={`${home}#measures`}>How it was measured</a></li>
+      <li><a href={`${home}#run`}>Run it yourself</a></li>
+    </ul>
+  </section>
+</Base>

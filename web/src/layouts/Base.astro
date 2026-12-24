@@ -1,0 +1,60 @@
+---
+import '../styles/site.css';
+import Icon from '../components/Icon.astro';
+import head from '../scripts/head.js?raw';
+
+interface Props { title: string; description?: string; canonical?: string; }
+const { title, description, canonical } = Astro.props;
+const build = process.env.BUILD_ID ?? 'dev';
+const modes = [['system', 'monitor', 'System'], ['light', 'sun', 'Light'], ['dark', 'moon', 'Dark']] as const;
+const face = (name: string, file: string) => `@font-face{font-family:'${name}';font-style:normal;font-weight:100 900;font-display:swap;src:url(/tps/fonts/${file}.woff2) format('woff2')}`;
+---
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3f1ec" />
+    <meta name="build" content={build} />
+    <script is:inline set:html={head} />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {canonical ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/tps/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/tps/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/tps/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style is:inline set:html={face('Geist', 'geist-latin') + face('Geist Mono', 'geist-mono-latin')} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the page</a>
+    <header class="top">
+      <div class="wrap">
+        <p class="brand">
+          <slot name="name"><a class="mark" href="#top">tps<i>.</i>sh</a></slot>
+          <a class="by" href="https://mivehchi.app"><span class="by-word">by&nbsp;</span>mivehchi.app</a>
+        </p>
+        <nav aria-label="Site">
+          <a href="https://github.com/parsamivehchi/tps.sh">GitHub</a>
+          <fieldset class="theme needs-js">
+            <legend class="vh">Colour mode</legend>
+            {modes.map(([v, icon, label]) => (
+              <label title={label}><input type="radio" name="theme" value={v} checked={v === 'system'} /><Icon name={icon} /><span class="vh">{label}</span></label>
+            ))}
+          </fieldset>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <p>PolyForm Noncommercial 1.0.0, free for personal and other noncommercial use (<a href="https://github.com/parsamivehchi/tps.sh/blob/main/LICENSE">the licence</a>). Using this commercially? <a href="https://mivehchi.app/contact">Get in touch.</a></p>
+        <p>Built by <a href="https://mivehchi.app">Parsa Mivehchi</a></p>
+        <nav aria-label="More tools">More tools: <a href="https://mivehchi.app/battcal/">BattCalBar</a> <a href="https://mivehchi.app/netbar">NetBar</a> <a href="https://mivehchi.app/mac-setup/">mac-dev-setup</a></nav>
+      </div>
+    </footer>
+    <slot name="after" />
+  </body>
+</html>

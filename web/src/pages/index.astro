@@ -1,0 +1,200 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import run from '../data/run.json';
+import page from '../scripts/page.js?raw';
+
+const { models, answer, day, cost, categories } = run;
+const sec = (tps: string) => (answer.tokens / Number(tps)).toFixed(1);
+const money = (v: string) => (Number(v) ? `$${v}` : 'Free');
+const top = Math.max(...models.map((m) => Number(m.tps)));
+// The clock ends exactly when the slowest model does; figures are rounded only where shown.
+const max = Math.max(...models.map((m) => answer.tokens / Number(m.tps)));
+const glm = models.find((m) => m.empty)!;
+const scored = models.reduce((n, m) => n + m.scored, 0);
+const self = models.reduce((n, m) => n + m.selfJudged, 0);
+const by = [['speed', 'Speed'], ['wait', 'First word'], ['quality', 'Quality'], ['cost', 'Cost']] as const;
+const alt = `Bar chart of tokens per second in one run on ${day}, cloud and local models: ${models.map((m) => `${m.name} ${m.tps}`).join(', ')} (${glm.empty} of ${run.prompts} prompts came back empty, counted as zero).`;
+const title = 'tps.sh: seven models writing at their measured speeds';
+const description = 'One 355-token answer, streamed at the measured speed of 4 local Ollama models and 3 Claude models on an M2 Max. Speed, wait, quality and cost.';
+const install = `git clone https://github.com/parsamivehchi/tps.sh.git
+cd tps.sh
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+# prices a full run, calls nothing
+python -m llm_bench cost-estimate`;
+const bench = `echo "ANTHROPIC_API_KEY=sk-ant-..." > .env
+# in its own terminal
+ollama serve
+ollama pull qwen3-coder:latest
+python -m llm_bench run -m qwen3-coder
+# shows the run id
+python -m llm_bench list-runs
+python -m llm_bench judge <run_id>
+python -m llm_bench analyze <run_id>
+python -m llm_bench report <run_id>`;
+const seven = `python -m llm_bench run -m qwen3-coder -m qwen2.5-coder:14b -m deepseek-r1:14b -m glm-4.7-flash \\
+  -m "Claude Haiku 4.5" -m "Claude Sonnet 4.6" -m "Claude Opus 4.6"`;
+const repo = 'https://github.com/parsamivehchi/tps.sh';
+// Comment lines are greyed. The copy button reads textContent, so the commands copy as written.
+const shown = (code: string) => code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/^#.*$/gm, '<span class="c">$&</span>');
+const ends = (m: (typeof models)[number]) => `${m.name} finishes at ${sec(m.tps)} s`;
+---
+<Base title={title} description={description} canonical="https://mivehchi.app/tps">
+  <Fragment slot="head">
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="tps.sh" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content="https://mivehchi.app/tps" />
+    <meta property="og:image" content="https://tps.sh/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </Fragment>
+
+  <section id="speed" class="hero wrap" aria-labelledby="h1">
+    <span id="top"></span>
+    <h1 id="h1">One answer, written at seven speeds.</h1>
+    <p class="lede"><span class="long">The same {answer.tokens}-token Python answer, streaming at each model's measured average on one M2 Max.</span> <b class="cloud">Orange</b> is the Claude API, <b class="local">blue</b> is local Ollama.</p>
+    <noscript><p class="lede">The race needs script. Every figure is in <a href="#results">the table below</a>.</p></noscript>
+
+    <div class="race needs-js" data-tokens={answer.tokens}>
+      <div class="transport">
+        <button type="button" class="play" data-state="replay"><Icon name="play" /><Icon name="pause" /><Icon name="rotate-ccw" /><span>Replay</span></button>
+        <button type="button" class="again" aria-label="Start again" title="Start again"><Icon name="rotate-ccw" /></button>
+        <p class="time" aria-hidden="true"><small>4x</small> <b>{max.toFixed(1)}</b> s</p>
+        <div class="scrub">
+          <label class="vh" for="clock">Clock, in seconds</label>
+          <input type="range" id="clock" min="0" max={max} step="0.1" value={max} autocomplete="off" />
+          <svg class="ticks" aria-hidden="true" width="100%" height="8">
+            {models.map((m) => <rect class={m.kind} x={`${(answer.tokens / Number(m.tps) / max * 100).toFixed(2)}%`} y="0" width="3" height="8" rx="1.5"><title>{ends(m)}</title></rect>)}
+          </svg>
+          <p class="scale" aria-hidden="true"><span>0 s</span><span><span class="end">{max.toFixed(1)}</span> s</span></p>
+        </div>
+        <label class="waits"><input type="checkbox" id="waits" autocomplete="off" /><i aria-hidden="true"></i> <span>Count the wait for the first word</span></label>
+      </div>
+      <ul class="panes">
+        {models.map((m) => (
+          <li class={`pane done ${m.kind}`} data-name={m.name} data-tps={m.tps} data-ttft={m.ttft}>
+            <h2>{m.name}</h2>
+            <p class="rate"><b>{m.tps}</b> tok/s <span class="vh">, {m.kind === 'cloud' ? 'Claude API' : 'local'}, {answer.tokens} tokens in {sec(m.tps)} seconds, first word after {m.ttft} seconds</span></p>
+            <svg class="meter" aria-hidden="true" width="100%" height="4"><rect class="track" width="100%" height="4" rx="2" /><rect class="fill" width="100%" height="4" rx="2" /></svg>
+            <pre class="out" aria-hidden="true"><code>{answer.text}</code></pre>
+            <p class="state" aria-hidden="true" data-after={`${answer.tokens} tokens`}><span class="vh">{answer.tokens} tokens in </span><b>{sec(m.tps)} s</b><span></span></p>
+          </li>
+        ))}
+        <li class="pane key">
+          <p><b>What you are watching.</b> Each model's average over {run.prompts} prompts in one run on {day}. The text is one real answer by Claude Haiku 4.5, shared out evenly over its {answer.tokens} tokens.</p>
+          <p>glm-4.7-flash returned nothing on {glm.empty} of the {run.prompts} prompts. Its speed and wait count those as zero, so its wait here looks shorter than it was: {glm.ttftAnswered} s on the ones it answered.</p>
+        </li>
+      </ul>
+      <p class="vh" role="status"></p>
+    </div>
+    <details class="whole">
+      <summary>Read the whole answer</summary>
+      <pre id="answer">{answer.text}</pre>
+      <p>From the <a href={`${repo}/blob/${run.commit}/dashboard/public/data/dashboard_data.json`}>results file of the run</a>, prompt {answer.prompt}.</p>
+    </details>
+  </section>
+
+  <section id="results" class="wrap sec" aria-labelledby="h-results">
+    <div class="board" data-by="speed">
+      <div class="head">
+        <h2 id="h-results">Choose what matters</h2>
+        <fieldset class="by-what needs-js">
+          <legend class="vh">Order the models by</legend>
+          {by.map(([v, label]) => <label><input type="radio" name="by" value={v} checked={v === 'speed'} autocomplete="off" /><span>{label}</span></label>)}
+        </fieldset>
+      </div>
+      <div class="notes">
+        <p data-note="speed"><b>Longer bar is better.</b> glm-4.7-flash's {glm.tps} counts {glm.empty} empty answers as zero; on the {run.prompts - glm.empty} it answered it wrote {glm.tpsAnswered} tokens a second.</p>
+        <p data-note="wait"><b>Shorter bar is better.</b> glm-4.7-flash's {glm.ttft} s counts {glm.empty} empty answers as no wait at all. On the {run.prompts - glm.empty} it answered, the wait averaged {glm.ttftAnswered} s, the longest of the seven.</p>
+        <p data-note="quality"><b>Longer bar is better.</b> Out of 10, scored by Claude Sonnet 4.6. {self} of the {scored} scored answers are Claude judging Claude. glm-4.7-flash's {glm.quality} includes its {glm.empty} empty answers, each scored {glm.scoreEmpty}.</p>
+        <p data-note="cost"><b>Shorter bar is better.</b> Dollar total of each model's cloud calls. The four local models cost nothing, so they tie. Judging added ${cost.judging} on top of the ${cost.run} run.</p>
+      </div>
+      <p class="vh lead" role="status"></p>
+      <div class="table" role="table" aria-label={`Seven models in the run of ${day}`}>
+        <div class="tr th" role="row">
+          <span role="columnheader">Model</span>
+          <span role="columnheader" data-col="speed">Speed <small>tok/s</small></span>
+          <span role="columnheader" data-col="wait">First word</span>
+          <span role="columnheader" data-col="quality">Quality <small>/ 10</small></span>
+          <span role="columnheader" data-col="cost">Cost</span>
+        </div>
+        <div class="rows" role="rowgroup">
+          {models.map((m) => (
+            <div class={`tr ${m.kind}`} role="row" data-speed={m.tps} data-wait={m.ttft} data-quality={m.quality} data-cost={m.cost}>
+              <span class="who" role="rowheader"><b>{m.name}</b> <small>{m.kind}, {m.type === 'Cloud' ? 'Claude API' : m.type}{m.empty ? `, ${m.empty} of ${run.prompts} empty` : ''}</small></span>
+              <span role="cell" data-col="speed" data-label="Speed">{m.tps}</span>
+              <span role="cell" data-col="wait" data-label="First word">{m.ttft} s</span>
+              <span role="cell" data-col="quality" data-label="Quality">{m.quality}</span>
+              <span role="cell" data-col="cost" data-label="Cost">{money(m.cost)}</span>
+              <svg class="bar" aria-hidden="true" width="100%" height="10"><rect class="track" width="100%" height="10" rx="5" /><rect class="fill" width={`${(Number(m.tps) / top * 100).toFixed(2)}%`} height="10" rx="5" /></svg>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="measures" class="wrap sec" aria-labelledby="h-measures">
+    <h2 id="h-measures">How it was measured</h2>
+    <p class="sub">A Python harness ran the same {run.prompts} coding prompts on every model, {run.tests} tests in all, on an Apple Silicon M2 Max with 32 GB. Local models ran through Ollama, the others through the Claude API.</p>
+    <div class="how card">
+      <div>
+        <h3>{run.prompts} prompts, {categories.length} kinds</h3>
+        <ul class="kinds">
+          {categories.map((c) => <li>{c}</li>)}
+        </ul>
+        <p class="each">{run.perCategory} prompts each</p>
+      </div>
+      <div>
+        <h3>How quality is scored</h3>
+        <svg class="split" aria-hidden="true" width="100%" height="14"><rect class="a" x="0" width="39.4%" height="14" rx="4" /><rect class="b" x="40%" width="34.4%" height="14" rx="4" /><rect class="c" x="75%" width="25%" height="14" rx="4" /></svg>
+        <ul class="parts"><li><b>40%</b><span>correctness: does the code work</span></li><li><b>35%</b><span>completeness: does it answer all of the prompt</span></li><li><b>25%</b><span>clarity: is it easy to read</span></li></ul>
+      </div>
+      <div>
+        <h3>What it cost: ${cost.total}</h3>
+        <svg class="split" aria-hidden="true" width="100%" height="14"><rect class="a" x="0" width={`${(Number(cost.run) / Number(cost.total) * 100 - 0.6).toFixed(1)}%`} height="14" rx="4" /><rect class="c" x={`${(Number(cost.run) / Number(cost.total) * 100).toFixed(1)}%`} width={`${(Number(cost.judging) / Number(cost.total) * 100).toFixed(1)}%`} height="14" rx="4" /></svg>
+        <ul class="parts"><li><b>${cost.run}</b><span>the cloud calls of the run</span></li><li><b>${cost.judging}</b><span>the judging</span></li><li><b>$0</b><span>per call for the local models</span></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="notes" class="wrap sec" aria-labelledby="h-notes">
+    <h2 id="h-notes">Before you quote a number</h2>
+    <dl class="honest card">
+      <div><dt>One run</dt><dd>{day}, one pass of each prompt per model. It shows no spread.</dd></div>
+      <div><dt>Claude judges Claude</dt><dd>{self} of the {scored} scored answers. That may favour the cloud models. {run.tests - scored} answers have no score.
+        <svg class="dots" aria-hidden="true" width="100%" viewBox="0 0 260 60">{Array.from({ length: scored }, (_, i) => <circle class={i < self ? 'self' : 'other'} cx={(i % 26) * 10 + 5} cy={Math.floor(i / 26) * 10 + 5} r="3.5" />)}</svg></dd></div>
+      <div><dt>Empty answers</dt><dd>glm-4.7-flash returned nothing on {glm.empty} of {run.prompts} prompts. Those count as zero for speed and wait, and the judge gave each {glm.scoreEmpty} out of 10.
+        <svg class="squares" aria-hidden="true" width="100%" viewBox="0 0 210 10">{Array.from({ length: run.prompts }, (_, i) => <rect class={i < glm.empty ? 'none' : 'some'} x={i * 10 + 1} y="1" width="8" height="8" rx="2" />)}</svg></dd></div>
+      <div><dt>The race is a replay</dt><dd>It plays average speeds, not a recording. Real answers differ in length and pace.</dd></div>
+      <div><dt>Your machine</dt><dd>Other hardware, Ollama versions and model versions give other numbers.</dd></div>
+      <div><dt>Coding only</dt><dd>{run.prompts} coding prompts say nothing about other kinds of work.</dd></div>
+    </dl>
+  </section>
+
+  <section id="run" class="wrap sec" aria-labelledby="h-run">
+    <h2 id="h-run">Run it on your own machine</h2>
+    <p class="sub">You need Python 3.12 or newer. Local models need <a href="https://ollama.com">Ollama</a>. Cloud models and quality scoring need an Anthropic API key, and those calls are billed to you.</p>
+    <div class="shells">
+      {[['install', 'Get it, then price a run', install], ['bench', 'Run one local model', bench], ['seven', 'Run the seven on this page', seven]].map(([id, label, code]) => (
+        <div class="shell">
+          <div class="bar-top"><h3>{label}</h3><button type="button" class="copy needs-js" data-copy={id} aria-label={`Copy: ${label}`}><Icon name="copy" /><span aria-live="polite">Copy</span></button></div>
+          <pre><code id={id} set:html={shown(code)} /></pre>
+        </div>
+      ))}
+    </div>
+    <ul class="links">
+      <li><a href={repo}>Source on GitHub<Icon name="arrow-up-right" /></a></li>
+      <li><a href={`${repo}#results`}>The results written up<Icon name="arrow-up-right" /></a></li>
+      <li><a href={`${repo}/blob/${run.commit}/dashboard/public/data/dashboard_data.json`}>Every answer and score<Icon name="arrow-up-right" /></a></li>
+      <li><a href={`${repo}/blob/main/docs/cli.md`}>All commands<Icon name="arrow-up-right" /></a></li>
+    </ul>
+  </section>
+  <script is:inline slot="after" set:html={page} />
+</Base>
