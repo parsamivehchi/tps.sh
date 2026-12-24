@@ -86,6 +86,6 @@ tps.sh/
 │   ├── scored/               # Quality-scored results
 │   └── exports/              # Dashboard JSON exports
 ├── reports/                  # Generated .docx and .pptx files
-├── site/tps/                 # The results page (Cloudflare Pages)
+├── web/                      # The results page: Astro, static (Cloudflare Pages)
 └── .env                      # Anthropic API key (not committed)
 ```

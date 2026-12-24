@@ -12,7 +12,7 @@ tps.sh is a Python harness that runs local [Ollama](https://ollama.com) models a
 
 <p align="center">
   <a href="https://mivehchi.app/tps">Results</a> ·
-  <a href="https://mivehchi.app/tps#speed">Two speeds</a> ·
+  <a href="https://mivehchi.app/tps#speed">The race</a> ·
   <a href="#run-it">Run it</a> ·
   <a href="docs/cli.md">CLI</a> ·
   <a href="docs/architecture.md">How it is built</a> ·
