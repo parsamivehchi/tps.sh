@@ -82,7 +82,7 @@ const repo = 'https://github.com/parsamivehchi/tps.sh';
         ))}
         <li class="pane key">
           <p><b>What you are watching.</b> Each model's average over {run.prompts} prompts in one run on {day}. The text is one real answer by Claude Haiku 4.5, shared out evenly over its {answer.tokens} tokens.</p>
-          <p>glm-4.7-flash returned nothing on {glm.empty} of the {run.prompts} prompts. Its averages count those as zero.</p>
+          <p>glm-4.7-flash returned nothing on {glm.empty} of the {run.prompts} prompts. Its averages count those as zero, so its wait here looks shorter than it was: {glm.ttftAnswered} s on the ones it answered.</p>
         </li>
       </ul>
       <p class="vh" role="status"></p>
