@@ -115,8 +115,6 @@ section[id], span[id] { scroll-margin-top: 1rem; }
 /* The newest line stays in view: the text is pinned to the bottom once it is taller than the box. */
 .out { display: flex; flex-direction: column-reverse; overflow: hidden; height: 8.3rem; font-size: 0.8125rem; line-height: 1.46; color: var(--ink-2); }
 .out code { display: block; flex: none; min-height: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
-.pane:not(.done):not(.waiting) .out code::after { content: ''; display: inline-block; width: 0.55em; height: 1em; vertical-align: -0.12em; background: var(--hue); }
-.waiting .out code::after { content: '...'; color: var(--ink-3); }
 .state { margin-top: 0.5rem; font: 0.8125rem var(--mono); color: var(--ink-3); }
 .done .state { color: var(--hue-ink); }
 .key { justify-content: center; gap: 0.75rem; font-size: 0.875rem; color: var(--ink-3); background: var(--fill); border-radius: 1rem; padding: 1.25rem; }

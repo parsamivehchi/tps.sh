@@ -176,7 +176,7 @@ const repo = 'https://github.com/parsamivehchi/tps.sh';
       {[['install', 'Get it, then price a run', install], ['bench', 'Run one local model', bench], ['seven', 'Run the seven on this page', seven]].map(([id, label, code]) => (
         <div class="shell">
           <div class="bar-top"><h3>{label}</h3><button type="button" class="copy needs-js" data-copy={id} aria-label={`Copy: ${label}`}><Icon name="copy" /><span aria-live="polite">Copy</span></button></div>
-          <pre tabindex="0" aria-label={label} role="region"><code id={id}>{code}</code></pre>
+          <pre><code id={id}>{code}</code></pre>
         </div>
       ))}
     </div>

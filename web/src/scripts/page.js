@@ -32,10 +32,11 @@
         var part = Math.max(0, Math.min(1, (t - begins(p)) * p.tps / tokens));
         if (t >= finishes(p) - 0.0005) part = 1;
         var chars = Math.floor(text.length * part);
-        if (chars !== p.chars) { p.chars = chars; p.out.textContent = text.slice(0, chars); }
+        // The cursor is part of the text: a pseudo element that moves each frame counts as layout shift.
+        var tail = part === 1 ? '' : t < begins(p) ? '...' : '_';
+        if (chars !== p.chars || tail !== p.tail) { p.chars = chars; p.tail = tail; p.out.textContent = text.slice(0, chars) + tail; }
         p.bar.setAttribute('width', (part * 100).toFixed(2) + '%');
         p.el.classList.toggle('done', part === 1);
-        p.el.classList.toggle('waiting', t < begins(p));
         if (part === 1) {
           done++;
           set(p.status, tokens + ' tokens in ' + secs(finishes(p)) + ' s');

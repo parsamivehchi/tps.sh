@@ -130,7 +130,7 @@ const behaves = `(async () => {
   set(5);
   if (state()[0] !== '355 tokens in 2.1 s' || state()[6] !== '51 of 355 tokens') bad.push('at 5 s: ' + state().join(' | '));
   set(0);
-  if ($('.pane .out code').textContent !== '') bad.push('text at 0 s');
+  if ($('.pane .out code').textContent !== '_') bad.push('more than the cursor at 0 s');
   if ($('.play span').textContent !== 'Play') bad.push('button at 0 s says ' + $('.play span').textContent);
   $('.play').click(); await wait(600);
   if (!(Number($('#clock').value) > 0.3) || $('.play span').textContent !== 'Pause') bad.push('play does not run');

@@ -27,7 +27,8 @@ if [ -n "$stage" ]; then echo "staged build $sha in $out"; exit 0; fi
 npx --yes wrangler@4 pages deploy "$out" --project-name tps-sh --branch main --commit-hash "$(git rev-parse HEAD)" --commit-message "$(git log -1 --format=%s)"
 
 # A 200 proves nothing: the page must name this build.
-has() { curl -s -m 15 "$1" | grep -qF "name=\"build\" content=\"$sha\""; }
+# The page is read whole first: grep -q on a live pipe can stop curl early, which pipefail reports as a miss.
+has() { local page; page=$(curl -s -m 15 "$1") || return 1; [[ $page == *"name=\"build\" content=\"$sha\""* ]]; }
 bad=0
 for u in https://tps.sh/ https://tps-sh.pages.dev/tps/; do
   ok=""
