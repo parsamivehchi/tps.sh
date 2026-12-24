@@ -121,7 +121,7 @@ section[id], span[id] { scroll-margin-top: 1rem; }
 .out { display: flex; flex-direction: column-reverse; overflow: hidden; height: 6.25rem; font-size: 0.8125rem; line-height: 1.25rem; color: var(--ink-2); }
 .out code { display: block; flex: none; min-height: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
 /* The result: one fixed box in every state, so finishing moves nothing. */
-.state { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 0.5rem; margin-top: 0.5rem; min-height: 2.5rem; font: 0.8125rem/2.5rem var(--mono); color: var(--ink-3); }
+.state { display: flex; white-space: nowrap; align-items: baseline; column-gap: 0.5rem; margin-top: 0.5rem; min-height: 2.5rem; font: 0.8125rem/2.5rem var(--mono); color: var(--ink-3); }
 .state b { font-size: 2rem; font-weight: 500; letter-spacing: -0.04em; color: var(--ink); }
 .state::after { content: attr(data-after); }
 .done .state b { color: var(--hue-ink); }
@@ -223,6 +223,7 @@ section[id], span[id] { scroll-margin-top: 1rem; }
   .top nav > a { padding-inline: 0.25rem; }
   .brand { column-gap: 0.5rem; }
   .by-word { display: none; }
+  h2 { font-size: 1.5rem; }
   .lede { margin-top: 0.5rem; }
   .lede .long { display: none; }
   /* The wait switch goes under the panes, so the seven start higher. */

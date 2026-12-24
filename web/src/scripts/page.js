@@ -50,7 +50,7 @@
           done++;
           state(p, tokens + ' tokens in ', secs(finishes(p)) + ' s', '', tokens + ' tokens');
           if (!p.done) news.push(p.name + ' finished at ' + secs(finishes(p)) + ' seconds.');
-        } else if (t < begins(p)) state(p, 'first word in ', secs(begins(p) - t) + ' s', '', 'to first word');
+        } else if (t < begins(p)) state(p, 'first word in ', secs(begins(p) - t) + ' s', '', 'to start');
         else state(p, '', String(Math.floor(tokens * part)), ' of ' + tokens + ' tokens', '');
         p.done = part === 1;
       });
