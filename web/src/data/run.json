@@ -118,6 +118,7 @@
    "quality": "5.30",
    "cost": "0.00",
    "empty": 8,
+   "scoreEmpty": "1.0",
    "scored": 21,
    "selfJudged": 0,
    "ttftAnswered": "88.5",

@@ -46,6 +46,7 @@
         if (chars !== p.chars || tail !== p.tail) { p.chars = chars; p.tail = tail; p.out.textContent = text.slice(0, chars) + tail; }
         p.bar.setAttribute('width', (part * 100).toFixed(2) + '%');
         p.el.classList.toggle('done', part === 1);
+        p.el.classList.toggle('writing', part < 1 && t >= begins(p));
         if (part === 1) {
           done++;
           state(p, tokens + ' tokens in ', secs(finishes(p)) + ' s', '', tokens + ' tokens');
@@ -81,7 +82,8 @@
       button();
     }
     function measure() {
-      end = Math.ceil(Math.max.apply(null, panes.map(finishes)) * 10) / 10;
+      // Exactly the slowest finish, so the clock and that pane round to the same figure.
+      end = Math.max.apply(null, panes.map(finishes));
       scrub.max = end;
       race.querySelector('.end').textContent = secs(end);
       [].forEach.call(marks, function (mark, i) {
@@ -94,7 +96,11 @@
       if (frame) stop(); else { said.textContent = ''; go(t); }
     });
     race.querySelector('.again').addEventListener('click', function () { byHand = true; said.textContent = ''; go(0); });
-    scrub.addEventListener('input', function () { stop(); render(Number(scrub.value)); button(); });
+    scrub.addEventListener('input', function () {
+      // The slider moves in tenths, so its last stop is just short of the end.
+      var v = Number(scrub.value);
+      stop(); render(end - v < 0.1 ? end : v); button();
+    });
     waits.addEventListener('change', function () {
       var running = !!frame;
       stop(); measure();

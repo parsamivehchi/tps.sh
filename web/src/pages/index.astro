@@ -8,8 +8,8 @@ const { models, answer, day, cost, categories } = run;
 const sec = (tps: string) => (answer.tokens / Number(tps)).toFixed(1);
 const money = (v: string) => (Number(v) ? `$${v}` : 'Free');
 const top = Math.max(...models.map((m) => Number(m.tps)));
-const slowest = Math.max(...models.map((m) => answer.tokens / Number(m.tps)));
-const max = Math.ceil(slowest * 10) / 10;
+// The clock ends exactly when the slowest model does; figures are rounded only where shown.
+const max = Math.max(...models.map((m) => answer.tokens / Number(m.tps)));
 const glm = models.find((m) => m.empty)!;
 const scored = models.reduce((n, m) => n + m.scored, 0);
 const self = models.reduce((n, m) => n + m.selfJudged, 0);
@@ -70,7 +70,7 @@ const ends = (m: (typeof models)[number]) => `${m.name} finishes at ${sec(m.tps)
           <label class="vh" for="clock">Clock, in seconds</label>
           <input type="range" id="clock" min="0" max={max} step="0.1" value={max} autocomplete="off" />
           <svg class="ticks" aria-hidden="true" width="100%" height="8">
-            {models.map((m) => <rect class={m.kind} x={`${(Number(sec(m.tps)) / max * 100).toFixed(2)}%`} y="0" width="3" height="8" rx="1.5"><title>{ends(m)}</title></rect>)}
+            {models.map((m) => <rect class={m.kind} x={`${(answer.tokens / Number(m.tps) / max * 100).toFixed(2)}%`} y="0" width="3" height="8" rx="1.5"><title>{ends(m)}</title></rect>)}
           </svg>
           <p class="scale" aria-hidden="true"><span>0 s</span><span><span class="end">{max.toFixed(1)}</span> s</span></p>
         </div>
@@ -88,7 +88,7 @@ const ends = (m: (typeof models)[number]) => `${m.name} finishes at ${sec(m.tps)
         ))}
         <li class="pane key">
           <p><b>What you are watching.</b> Each model's average over {run.prompts} prompts in one run on {day}. The text is one real answer by Claude Haiku 4.5, shared out evenly over its {answer.tokens} tokens.</p>
-          <p>glm-4.7-flash returned nothing on {glm.empty} of the {run.prompts} prompts. Its averages count those as zero, so its wait here looks shorter than it was: {glm.ttftAnswered} s on the ones it answered.</p>
+          <p>glm-4.7-flash returned nothing on {glm.empty} of the {run.prompts} prompts. Its speed and wait count those as zero, so its wait here looks shorter than it was: {glm.ttftAnswered} s on the ones it answered.</p>
         </li>
       </ul>
       <p class="vh" role="status"></p>
@@ -112,7 +112,7 @@ const ends = (m: (typeof models)[number]) => `${m.name} finishes at ${sec(m.tps)
       <div class="notes">
         <p data-note="speed"><b>Longer bar is better.</b> glm-4.7-flash's {glm.tps} counts {glm.empty} empty answers as zero; on the {run.prompts - glm.empty} it answered it wrote {glm.tpsAnswered} tokens a second.</p>
         <p data-note="wait"><b>Shorter bar is better.</b> glm-4.7-flash's {glm.ttft} s counts {glm.empty} empty answers as no wait at all. On the {run.prompts - glm.empty} it answered, the wait averaged {glm.ttftAnswered} s, the longest of the seven.</p>
-        <p data-note="quality"><b>Longer bar is better.</b> Out of 10, scored by Claude Sonnet 4.6. {self} of the {scored} scored answers are Claude judging Claude. glm-4.7-flash's {glm.quality} includes its {glm.empty} empty answers.</p>
+        <p data-note="quality"><b>Longer bar is better.</b> Out of 10, scored by Claude Sonnet 4.6. {self} of the {scored} scored answers are Claude judging Claude. glm-4.7-flash's {glm.quality} includes its {glm.empty} empty answers, each scored {glm.scoreEmpty}.</p>
         <p data-note="cost"><b>Shorter bar is better.</b> Dollar total of each model's cloud calls. The four local models cost nothing, so they tie. Judging added ${cost.judging} on top of the ${cost.run} run.</p>
       </div>
       <p class="vh lead" role="status"></p>
@@ -170,7 +170,7 @@ const ends = (m: (typeof models)[number]) => `${m.name} finishes at ${sec(m.tps)
       <div><dt>One run</dt><dd>{day}, one pass of each prompt per model. It shows no spread.</dd></div>
       <div><dt>Claude judges Claude</dt><dd>{self} of the {scored} scored answers. That may favour the cloud models. {run.tests - scored} answers have no score.
         <svg class="dots" aria-hidden="true" width="100%" viewBox="0 0 260 60">{Array.from({ length: scored }, (_, i) => <circle class={i < self ? 'self' : 'other'} cx={(i % 26) * 10 + 5} cy={Math.floor(i / 26) * 10 + 5} r="3.5" />)}</svg></dd></div>
-      <div><dt>Empty answers</dt><dd>glm-4.7-flash returned nothing on {glm.empty} of {run.prompts} prompts, and those count as zero.
+      <div><dt>Empty answers</dt><dd>glm-4.7-flash returned nothing on {glm.empty} of {run.prompts} prompts. Those count as zero for speed and wait, and the judge gave each {glm.scoreEmpty} out of 10.
         <svg class="squares" aria-hidden="true" width="100%" viewBox="0 0 210 10">{Array.from({ length: run.prompts }, (_, i) => <rect class={i < glm.empty ? 'none' : 'some'} x={i * 10 + 1} y="1" width="8" height="8" rx="2" />)}</svg></dd></div>
       <div><dt>The race is a replay</dt><dd>It plays average speeds, not a recording. Real answers differ in length and pace.</dd></div>
       <div><dt>Your machine</dt><dd>Other hardware, Ollama versions and model versions give other numbers.</dd></div>

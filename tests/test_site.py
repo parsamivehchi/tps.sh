@@ -52,7 +52,9 @@ def figures() -> dict:
         assert len(rows) == 21, name
         scored = [r for r in rows if (r["scores"] or {}).get("weighted")]
         answered = [r for r in rows if r["output_tokens"]]
+        empty_scores = {r["scores"]["weighted"] for r in rows if not r["output_tokens"]}
         found[name] = {
+            "empty_scores": empty_scores,
             "tps": f"{mean([r['tokens_per_sec'] for r in rows]):.1f}",
             "ttft": f"{mean([r['ttft_ms'] for r in rows]) / 1000:.1f}",
             "q": f"{mean([r['scores']['weighted'] for r in scored]):.2f}",
@@ -117,8 +119,13 @@ class PublishedNumbers(unittest.TestCase):
         self_judged = f"{sum(v['self'] for v in found.values())} of the {sum(v['scored'] for v in found.values())} scored answers"
         self.assertIn(self_judged, notes["quality"])
         words = text_of(self.page)
+        # Zero for speed and wait only: the judge still scored each empty answer.
+        self.assertEqual(len(glm["empty_scores"]), 1)
+        score = f"{next(iter(glm['empty_scores'])):.1f}"
+        self.assertIn(f"empty answers, each scored {score}.", notes["quality"])
         self.assertIn(f"{self_judged}. That may favour the cloud models", words)
-        self.assertIn(f"nothing on {glm['empty']} of 21 prompts, and those count as zero", words)
+        self.assertIn(f"nothing on {glm['empty']} of 21 prompts. Those count as zero for speed and wait, "
+                      f"and the judge gave each {score} out of 10.", words)
         self.assertIn("February 26, 2026", words)
 
     def test_drawn_counts_are_the_published_ones(self):

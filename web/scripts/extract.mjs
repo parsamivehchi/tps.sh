@@ -24,6 +24,9 @@ const models = order.map(([key, name, kind]) => {
   const rows = data.results.filter((r) => r.model_name === key);
   const answered = rows.filter((r) => r.output_tokens);
   const scored = rows.filter((r) => r.scores?.weighted);
+  // The judge scored the empty answers too. The page says "each", so they must all agree.
+  const emptyScores = new Set(rows.filter((r) => !r.output_tokens).map((r) => r.scores?.weighted));
+  if (emptyScores.size > 1) throw new Error(`${name}: the empty answers were not all scored the same`);
   return {
     name,
     kind,
@@ -33,6 +36,7 @@ const models = order.map(([key, name, kind]) => {
     quality: mean(scored.map((r) => r.scores.weighted)).toFixed(2),
     cost: sum(rows.map((r) => r.cost_usd)).toFixed(2),
     empty: rows.length - answered.length,
+    ...(emptyScores.size && { scoreEmpty: [...emptyScores][0].toFixed(1) }),
     scored: scored.length,
     selfJudged: scored.filter((r) => r.self_bias_flag).length,
     ttftAnswered: (mean(answered.map((r) => r.ttft_ms)) / 1000).toFixed(1),

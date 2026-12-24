@@ -121,6 +121,25 @@ const tiny = `[...document.querySelectorAll('body *')]
   .filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()))
   .map((e) => '"' + e.textContent.trim().slice(0, 24) + '" is ' + parseFloat(getComputedStyle(e).fontSize) + ' px text')`;
 
+// A model's name breaks only between words, and nothing in its pane lies over anything else.
+const names = `(() => {
+  const out = [];
+  for (const pane of document.querySelectorAll('.pane[data-tps]')) {
+    const h = pane.querySelector('h2'), text = h.firstChild;
+    for (const w of text.textContent.matchAll(/[^\\s-]+-?/g)) {
+      const r = document.createRange();
+      r.setStart(text, w.index); r.setEnd(text, w.index + w[0].length);
+      if (r.getClientRects().length > 1) { out.push('"' + w[0] + '" is broken'); break; }
+    }
+    const boxes = [...pane.children].filter((e) => getComputedStyle(e).visibility !== 'hidden' && e.getClientRects().length)
+      .map((e) => [e.className.baseVal ?? e.className, e.getBoundingClientRect()]);
+    boxes.forEach(([a, x], i) => boxes.slice(i + 1).forEach(([b, y]) => {
+      if (Math.min(x.right, y.right) - Math.max(x.left, y.left) > 1 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 1) out.push((a || 'h2') + ' lies over ' + (b || 'h2'));
+    }));
+  }
+  return out.length ? [...new Set(out)].slice(0, 5).join('; ') : null;
+})()`;
+
 // The race's own behaviour, driven the way a reader drives it. Returns what is wrong, or [].
 const behaves = `(async () => {
   const bad = [], wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -139,8 +158,21 @@ const behaves = `(async () => {
   set($('#clock').max);
   if ($('.play span').textContent !== 'Replay') bad.push('no replay at the end');
   if (state().some((s) => !s.startsWith('355 tokens in'))) bad.push('not all finished at the end');
+  const slowest = () => Math.max(...state().map((s) => parseFloat(s.split(' in ')[1]))).toFixed(1);
+  if ($('.time b').textContent !== slowest() || $('.scale .end').textContent !== slowest()) bad.push('clock ' + $('.time b').textContent + ', slowest pane ' + slowest());
+  const heights = () => [...document.querySelectorAll('.pane[data-tps]')].map((e) => Math.round(e.getBoundingClientRect().height)).join();
+  const still = (label) => {
+    const seen = new Set();
+    for (const v of [0, 1, 5, 40, $('#clock').max]) { set(v); seen.add(heights()); }
+    if (seen.size > 1) bad.push('pane heights move ' + label + ': ' + [...seen].join(' / '));
+  };
+  still('in the race');
   $('#waits').click();
   if (Number($('#clock').max) < 94) bad.push('with waits the race ends at ' + $('#clock').max);
+  set($('#clock').max);
+  if (state().some((s) => !s.startsWith('355 tokens in'))) bad.push('not all finished at the end with waits');
+  if ($('.time b').textContent !== slowest()) bad.push('with waits clock ' + $('.time b').textContent + ', slowest pane ' + slowest());
+  still('with waits');
   set(60);
   if (!state()[5].startsWith('first word in 10.2')) bad.push('deepseek at 60 s with waits: ' + state()[5]);
   set(0); $('.play').click(); await wait(1000);
@@ -195,6 +227,7 @@ try {
         bad(at, await page.run(overflow));
         if (width >= 320 && width <= 820) for (const m of await page.run(short)) bad(at, m);
         for (const m of await page.run(tiny)) bad(at, m);
+        if (!script) bad(at, await page.run(`[...document.querySelectorAll('.notes b')].some((b) => b.getClientRects().length && b.textContent.startsWith('Shorter')) ? 'a note says shorter is better over the speed bars' : null`));
       }
     }
   }
@@ -208,8 +241,6 @@ try {
     table.push({ width, lcp: Math.round(m.lcp), cls: Math.round(m.cls * 1000) / 1000 });
     if (m.lcp > 2000) bad(at, `largest paint ${Math.round(m.lcp)} ms`);
     if (m.cls > 0.05) bad(at, `layout shift ${m.cls.toFixed(3)}`);
-    // On a phone all seven speeds are on the first screen.
-    if (width < 1024) bad(at, await page.run(`(() => { const y = Math.round([...document.querySelectorAll('.meter')][6].getBoundingClientRect().bottom + scrollY); return y > innerHeight ? 'the seventh meter ends at ' + y + ' of ' + innerHeight : null; })()`));
     for (const x of await page.run(behaves)) bad(at, x);
     for (const c of (await page.run('__m')).csp) bad(at, `content policy refused ${c}`);
     for (const e of page.errors) if (!/cloudflareinsights/.test(e)) bad(at, `console: ${e.slice(0, 200)}`);
@@ -218,11 +249,24 @@ try {
     await sleep(500);
     bad(at, await page.run(`document.querySelectorAll('.pane.done').length === 7 && document.querySelector('.play span').textContent === 'Replay' ? null : 'reduced motion is not the finished state'`));
   }
+  // On a phone all seven speeds are on the first screen, also in the 664 px Safari leaves with its bars.
+  await page.visit(new URL('/tps/', base).href, 390, { height: 664 });
+  bad('390x664', await page.run(`(() => { const y = Math.round([...document.querySelectorAll('.meter')][6].getBoundingClientRect().bottom + scrollY); return y > innerHeight ? 'the seventh meter ends at ' + y + ' of ' + innerHeight : null; })()`));
+  for (const width of [320, 360]) {
+    await page.visit(new URL('/tps/', base).href, width);
+    for (const x of await page.run(behaves)) bad(width, x);
+  }
   await page.close();
   page = await open(32);
   for (const width of [320, 390, 768, 1440]) {
-    await page.visit(new URL('/tps/', base).href, width, { touch: width < 1024 });
-    bad(`${width} at 200% text`, await page.run(overflow));
+    // As it loads, finished, finished with the waits, and early in the race with the waits.
+    for (const [still, then, label] of [[false, '', 'loading'], [true, '', 'finished'], [true, `document.querySelector('#waits').click()`, 'finished, waits'], [true, `document.querySelector('#waits').click(); const c = document.querySelector('#clock'); c.value = 1; c.dispatchEvent(new Event('input'))`, 'waiting']]) {
+      await page.visit(new URL('/tps/', base).href, width, { touch: width < 1024, still });
+      if (then) await page.run(`{ ${then} }`);
+      const at = `${width} at 200% text, ${label}`;
+      bad(at, await page.run(overflow));
+      bad(at, await page.run(names));
+    }
   }
 } finally {
   await page.close();
