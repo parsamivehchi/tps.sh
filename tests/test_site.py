@@ -121,6 +121,20 @@ class PublishedNumbers(unittest.TestCase):
         self.assertIn(f"nothing on {glm['empty']} of 21 prompts, and those count as zero", words)
         self.assertIn("February 26, 2026", words)
 
+    def test_drawn_counts_are_the_published_ones(self):
+        found = figures()
+        dots = re.findall(r'<circle class="(self|other)"', self.page)
+        self.assertEqual((dots.count("self"), len(dots)),
+                         (sum(v["self"] for v in found.values()), sum(v["scored"] for v in found.values())))
+        squares = re.findall(r'<rect class="(none|some)"', self.page)
+        self.assertEqual((squares.count("none"), len(squares)), (found["glm-4.7-flash"]["empty"], 21))
+        kinds = {}
+        for row in published():
+            kinds.setdefault(row["category"], set()).add(row["prompt_id"])
+        each = {len(v) for v in kinds.values()}
+        self.assertEqual(len(each), 1)
+        self.assertIn(f"{each.pop()} prompts each", text_of(self.page))
+
     def test_cost_is_the_dollar_total_of_the_calls(self):
         run = sum(r["cost_usd"] for r in published())
         judging = sum(r.get("judge_input_tokens", 0) * 3 + r.get("judge_output_tokens", 0) * 15 for r in published()) / 1e6
@@ -164,7 +178,7 @@ class SearchRules(unittest.TestCase):
         blocks = re.findall(r'<code id="(?:install|bench|seven)"[^>]*>(.*?)</code>', self.page, re.S)
         self.assertEqual(len(blocks), 3)
         for block in blocks:
-            for line in html.unescape(block).splitlines():
+            for line in html.unescape(re.sub(r"<[^>]+>", "", block)).splitlines():
                 self.assertIn(line.strip(), readme)
 
     def test_share_picture(self):

@@ -13,6 +13,7 @@
   "Explanation & Teaching",
   "Tool Calling / Agentic"
  ],
+ "perCategory": 3,
  "cost": {
   "run": "2.69",
   "judging": "1.26",

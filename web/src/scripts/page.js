@@ -17,14 +17,23 @@
         tps: Number(el.getAttribute('data-tps')),
         ttft: Number(el.getAttribute('data-ttft')),
         el: el, out: el.querySelector('.out code'), bar: el.querySelector('.meter rect.fill'),
-        status: el.querySelector('.state'), chars: -1, done: false
+        status: el.querySelector('.state'), mark: null, chars: -1, done: false
       };
     });
+    var marks = race.querySelectorAll('.ticks rect');
     var t = 0, end = 0, frame = 0, from = 0, began = 0, byHand = false;
     function secs(v) { return v.toFixed(1); }
     function begins(p) { return waits.checked ? p.ttft : 0; }
     function finishes(p) { return begins(p) + tokens / p.tps; }
     function set(node, value) { if (node.textContent !== value) node.textContent = value; }
+    // One large figure in every state. The words around it keep the line reading as a sentence.
+    function state(p, before, figure, rest, after) {
+      var s = p.status;
+      set(s.children[0], before);
+      set(s.children[1], figure);
+      set(s.children[2], rest);
+      if (s.getAttribute('data-after') !== after) s.setAttribute('data-after', after);
+    }
     function render(now) {
       t = Math.max(0, Math.min(end, now));
       var done = 0, news = [];
@@ -33,16 +42,16 @@
         if (t >= finishes(p) - 0.0005) part = 1;
         var chars = Math.floor(text.length * part);
         // The cursor is part of the text: a pseudo element that moves each frame counts as layout shift.
-        var tail = part === 1 ? '' : t < begins(p) ? '...' : '_';
+        var tail = part === 1 || t < begins(p) ? '' : '_';
         if (chars !== p.chars || tail !== p.tail) { p.chars = chars; p.tail = tail; p.out.textContent = text.slice(0, chars) + tail; }
         p.bar.setAttribute('width', (part * 100).toFixed(2) + '%');
         p.el.classList.toggle('done', part === 1);
         if (part === 1) {
           done++;
-          set(p.status, tokens + ' tokens in ' + secs(finishes(p)) + ' s');
+          state(p, tokens + ' tokens in ', secs(finishes(p)) + ' s', '', tokens + ' tokens');
           if (!p.done) news.push(p.name + ' finished at ' + secs(finishes(p)) + ' seconds.');
-        } else if (t < begins(p)) set(p.status, 'first word in ' + secs(begins(p) - t) + ' s');
-        else set(p.status, Math.floor(tokens * part) + ' of ' + tokens + ' tokens');
+        } else if (t < begins(p)) state(p, 'first word in ', secs(begins(p) - t) + ' s', '', 'to first word');
+        else state(p, '', String(Math.floor(tokens * part)), ' of ' + tokens + ' tokens', '');
         p.done = part === 1;
       });
       clock.textContent = secs(t);
@@ -61,9 +70,11 @@
       cancelAnimationFrame(frame);
       from = at >= end ? 0 : at;
       began = 0;
+      // With the waits counted the race is a minute and a half, so it plays four times as fast.
+      var rate = waits.checked ? 4 : 1;
       frame = requestAnimationFrame(function step(stamp) {
         if (!began) began = stamp;
-        render(from + (stamp - began) / 1000);
+        render(from + (stamp - began) / 1000 * rate);
         if (t < end) frame = requestAnimationFrame(step);
         else { frame = 0; button(); }
       });
@@ -73,8 +84,9 @@
       end = Math.ceil(Math.max.apply(null, panes.map(finishes)) * 10) / 10;
       scrub.max = end;
       race.querySelector('.end').textContent = secs(end);
-      [].forEach.call(race.querySelectorAll('.ticks rect'), function (mark, i) {
+      [].forEach.call(marks, function (mark, i) {
         mark.setAttribute('x', (finishes(panes[i]) / end * 100).toFixed(2) + '%');
+        mark.firstElementChild.textContent = panes[i].name + ' finishes at ' + secs(finishes(panes[i])) + ' s';
       });
     }
     play.addEventListener('click', function () {
@@ -112,7 +124,11 @@
       var top = Math.max.apply(null, rows.map(function (r) { return Number(r.getAttribute('data-' + by)); }));
       sorted.forEach(function (r) {
         body.appendChild(r);
-        r.querySelector('.bar rect.fill').setAttribute('width', (r.getAttribute('data-' + by) / top * 100).toFixed(2) + '%');
+        var fill = r.querySelector('.bar rect.fill');
+        var share = (r.getAttribute('data-' + by) / top * 100).toFixed(2) + '%';
+        fill.setAttribute('width', share);
+        // Where less is better, the shortest bars still have to be seen.
+        fill.style.width = better[by] === 1 && Number(r.getAttribute('data-' + by)) ? 'max(10px, ' + share + ')' : '';
       });
       board.setAttribute('data-by', by);
       [].forEach.call(board.querySelectorAll('[data-note]'), function (n) { n.hidden = n.getAttribute('data-note') !== by; });

@@ -50,6 +50,7 @@ const out = {
   tests: data.results.length,
   prompts: new Set(data.results.map((r) => r.prompt_id)).size,
   categories: Object.values(data.categories),
+  perCategory: Math.max(...Object.keys(data.categories).map((c) => new Set(data.results.filter((r) => r.category === c).map((r) => r.prompt_id)).size)),
   cost: { run: run.toFixed(2), judging: judging.toFixed(2), total: (run + judging).toFixed(2) },
   answer: { prompt: demo.prompt_id, tokens: demo.output_tokens, text: demo.output.trimEnd() },
   models,

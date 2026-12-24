@@ -143,6 +143,9 @@ const behaves = `(async () => {
   if (Number($('#clock').max) < 94) bad.push('with waits the race ends at ' + $('#clock').max);
   set(60);
   if (!state()[5].startsWith('first word in 10.2')) bad.push('deepseek at 60 s with waits: ' + state()[5]);
+  set(0); $('.play').click(); await wait(1000);
+  if (!(Number($('#clock').value) > 2.5)) bad.push('with waits the race does not play at 4x: ' + $('#clock').value + ' s after 1 s');
+  $('.play').click();
   $('#waits').click();
   const order = () => [...document.querySelectorAll('.rows .who b')].map((b) => b.textContent.split(/[- :]/)[0] + b.textContent.slice(-3)).join();
   const first = () => $('.rows .who b').textContent;
@@ -205,6 +208,8 @@ try {
     table.push({ width, lcp: Math.round(m.lcp), cls: Math.round(m.cls * 1000) / 1000 });
     if (m.lcp > 2000) bad(at, `largest paint ${Math.round(m.lcp)} ms`);
     if (m.cls > 0.05) bad(at, `layout shift ${m.cls.toFixed(3)}`);
+    // On a phone all seven speeds are on the first screen.
+    if (width < 1024) bad(at, await page.run(`(() => { const y = Math.round([...document.querySelectorAll('.meter')][6].getBoundingClientRect().bottom + scrollY); return y > innerHeight ? 'the seventh meter ends at ' + y + ' of ' + innerHeight : null; })()`));
     for (const x of await page.run(behaves)) bad(at, x);
     for (const c of (await page.run('__m')).csp) bad(at, `content policy refused ${c}`);
     for (const e of page.errors) if (!/cloudflareinsights/.test(e)) bad(at, `console: ${e.slice(0, 200)}`);
