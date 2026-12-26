@@ -328,6 +328,12 @@ async function lost() {
     if ((await read(`document.querySelector('[data-lead] a')?.textContent`)) !== 'Results') bad('404', '/tps/results offers nothing');
     await read(`document.querySelector('[data-c="help"]').click()`);
     await shot('404-near-390');
+    // A first part that is a built-in object name offers nothing.
+    for (const word of ['constructor', '__proto__', 'tps/constructor', 'tps/__proto__']) {
+      await view.visit(new URL('/' + word, base).href, 390);
+      const z = await read(`[document.querySelector('[data-lead]').textContent, document.querySelectorAll('[data-lead] a').length]`);
+      if (z[1] || z[0].includes('Did you mean')) bad('404', `/${word} reads ${JSON.stringify(z)}`);
+    }
     await view.visit(nope, 390, { still: true });
     const a = await read(`[document.getAnimations().length, document.querySelector('[data-typed]').textContent]`);
     await sleep(1700);

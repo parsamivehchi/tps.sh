@@ -61,7 +61,10 @@
   if (!/^(\/tps)?\/404(\.html)?$/.test(path)) {
     line('GET ' + path.slice(0, 60) + '  404', true);
     var first = path.replace(/^\/tps(?=\/|$)/, '').split('/')[1] || '';
-    var near = { results: 'results', result: 'results', measures: 'measures', measure: 'measures', method: 'measures', run: 'run', install: 'run', setup: 'run' }[first.toLowerCase().replace(/\.html?$/, '')];
+    var close = { results: 'results', result: 'results', measures: 'measures', measure: 'measures', method: 'measures', run: 'run', install: 'run', setup: 'run' };
+    var word = first.toLowerCase().replace(/\.html?$/, '');
+    // Own keys only: /constructor or /__proto__ must not reach Object's built-ins.
+    var near = close.hasOwnProperty(word) ? close[word] : null;
     if (near) {
       var lead = document.querySelector('[data-lead]'), a = document.createElement('a');
       a.href = home + '#' + near;
