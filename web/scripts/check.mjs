@@ -6,7 +6,7 @@
 // No dependency: a headless shell from Playwright's cache (or PHONE_CHECK_BROWSER), over the
 // DevTools protocol. The browser driver is the one mivehchi.app uses, copied.
 import { spawn } from 'node:child_process';
-import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
@@ -267,10 +267,91 @@ try {
       bad(at, await page.run(overflow));
       bad(at, await page.run(names));
     }
+    await page.visit(new URL('/tps/nope', base).href, width, { touch: width < 1024 });
+    bad(`404 ${width} at 200% text`, await page.run(overflow));
   }
 } finally {
   await page.close();
 }
+
+// The 404: status, the asked address as text, keys, the command line, reduced motion, no script.
+// Its script is in that page only.
+async function lost() {
+  const nope = new URL('/tps/%3Cimg%20src=x%20onerror=alert(1)%3E', base).href;
+  const res = await fetch(nope);
+  const body = await res.text();
+  if (res.status !== 404) bad('404', `answers ${res.status}`);
+  if (!/<meta name="robots" content="noindex/.test(body)) bad('404', 'no noindex');
+  if (/onerror|alert\(1\)|%3Cimg/.test(body)) bad('404', 'the asked address is in the answer');
+  if ((await (await fetch(new URL('/tps/', base))).text()).includes('page-not-found')) bad('weight', 'the 404 toy is in the front page');
+  const own = [...body.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('').length;
+  if (own > 15 * 1024) bad('404', `${own} bytes of script, limit 15 KB`);
+  const view = await open();
+  const key = async (name, code, text) => {
+    for (const type of ['keyDown', 'keyUp']) await view.send('Input.dispatchKeyEvent', { type, key: name, code: name, windowsVirtualKeyCode: code, ...(text && type === 'keyDown' ? { text } : {}) });
+  };
+  const tabTo = async (sel) => {
+    for (let i = 0; i < 30; i++) {
+      await key('Tab', 9);
+      if (await view.run(`document.activeElement.matches(${JSON.stringify(sel)})`)) return true;
+    }
+    bad('404 keys', `Tab never reached ${sel}`);
+  };
+  const type = async (text) => { await view.send('Input.insertText', { text }); await key('Enter', 13, '\r'); };
+  const read = (x) => view.run(x);
+  const shots = process.env.SHOTS;
+  const shot = async (name) => {
+    if (!shots) return;
+    mkdirSync(shots, { recursive: true });
+    writeFileSync(join(shots, `${name}.png`), Buffer.from((await view.send('Page.captureScreenshot')).data, 'base64'));
+  };
+  const hold = () => read(`addEventListener('click', (e) => { const a = e.target.closest('a'); if (a) { window.__opened = a.href; e.preventDefault(); } }, true)`);
+  try {
+    await view.visit(nope, 1440, { touch: false, height: 900 });
+    const x = await read(`({ made: document.querySelectorAll('main img').length, log: document.querySelector('.log').textContent })`);
+    if (x.made || !x.log.startsWith('GET /tps/%3Cimg')) bad('404', `asked address: ${JSON.stringify(x)}`);
+    await hold();
+    if (await tabTo('[data-go]')) await key('Enter', 13, '\r');
+    if ((await read('window.__opened')) !== 'https://mivehchi.app/tps') bad('404 keys', 'Enter on the way out did not take it');
+    if (await tabTo('#cmd')) {
+      await type('sudo rm');
+      await type('<b>x</b>');
+      await type('cd results');
+      const y = await read(`({ go: document.querySelector('[data-go]').textContent + ' ' + document.querySelector('[data-go]').getAttribute('href'), log: document.querySelector('.log').textContent, made: document.querySelectorAll('.log b').length })`);
+      if (y.go !== 'Open results https://mivehchi.app/tps#results' || !y.log.includes('command not found') || y.made) bad('404 command line', JSON.stringify(y));
+      await shot('404-played-1440');
+      await read(`window.__opened = ''`);
+      await key('Enter', 13, '\r');
+      if ((await read('window.__opened')) !== 'https://mivehchi.app/tps#results') bad('404 keys', 'Enter on an empty line did not open results');
+    }
+    await view.visit(new URL('/tps/results', base).href, 390);
+    if ((await read(`document.querySelector('[data-lead] a')?.textContent`)) !== 'Results') bad('404', '/tps/results offers nothing');
+    await read(`document.querySelector('[data-c="help"]').click()`);
+    await shot('404-near-390');
+    await view.visit(nope, 390, { still: true });
+    const a = await read(`[document.getAnimations().length, document.querySelector('[data-typed]').textContent]`);
+    await sleep(1700);
+    if (a[0] || (await read(`document.querySelector('[data-typed]').textContent`)) !== a[1]) bad('404', 'it moves with reduced motion');
+    // With script off no frame resolves in the page, so the address is opened by hand.
+    await view.send('Emulation.setScriptExecutionDisabled', { value: true });
+    await view.send('Page.navigate', { url: nope });
+    await sleep(900);
+    await shot('404-noscript-390');
+    const s = await read(`({ go: document.querySelector('[data-go]').getClientRects().length, input: document.querySelector('#cmd').getClientRects().length })`);
+    if (!s.go || s.input) bad('404 no script', JSON.stringify(s));
+    await view.send('Emulation.setScriptExecutionDisabled', { value: false });
+    for (const [width, scheme] of [[320, 'light'], [390, 'light'], [390, 'dark'], [1440, 'light'], [1440, 'dark']]) {
+      view.errors.length = 0;
+      await view.visit(nope, width, { scheme, touch: width < 1024, height: width < 1024 ? 844 : 900 });
+      await shot(`404-${width}-${scheme}`);
+      for (const c of (await view.run('__m')).csp) bad(`404 ${width}`, `content policy refused ${c}`);
+      for (const e of view.errors) if (!/cloudflareinsights|status of 404/.test(e)) bad(`404 ${width}`, `console: ${e.slice(0, 200)}`);
+    }
+  } finally {
+    await view.close();
+  }
+}
+await lost();
 
 // Weight, as gzip bytes of what a first visit loads: the page and its two fonts.
 const html = Buffer.from(await (await fetch(new URL('/tps/', base))).arrayBuffer());

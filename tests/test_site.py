@@ -196,6 +196,26 @@ class SearchRules(unittest.TestCase):
         self.assertLess(len(data), 300_000)
 
 
+class NotFoundPage(unittest.TestCase):
+    def setUp(self):
+        self.page = built("404.html")
+
+    def test_not_indexed_one_heading_and_a_way_home_without_script(self):
+        self.assertIn('<meta name="robots" content="noindex"', self.page)
+        self.assertEqual(len(re.findall(r"<h1\b", self.page)), 1)
+        self.assertRegex(self.page, r'<a class="go" data-go href="https://mivehchi\.app/tps"[^>]*>Back to tps\.sh</a>')
+
+    def test_its_links_point_at_places_that_exist(self):
+        front = built("index.html")
+        for anchor in re.findall(r'href="https://mivehchi\.app/tps#([a-z]+)"', self.page):
+            self.assertIn(f'id="{anchor}"', front)
+
+    def test_the_toy_is_in_this_page_only_and_small(self):
+        scripts = re.findall(r"<script\b[^>]*>(.*?)</script>", self.page, re.S)
+        self.assertLess(sum(map(len, scripts)), 15 * 1024)
+        self.assertNotIn("page-not-found", built("index.html"))
+
+
 class WhatPagesServes(unittest.TestCase):
     def test_policy_covers_every_inline_block_and_nothing_looser(self):
         headers = built("_headers")
