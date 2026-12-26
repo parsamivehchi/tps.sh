@@ -226,10 +226,16 @@ section[id], span[id] { scroll-margin-top: 1rem; }
 /* A very wide screen gets more side by side, not larger letters. */
 @media (min-width: 130rem) {
   .wrap { width: min(140rem, 100%); }
-  .panes { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  /* The note is wider than a pane, so it is no taller than one. */
+  .panes { grid-template-columns: repeat(7, minmax(0, 1fr)) minmax(0, 1.5fr); }
   .honest { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 }
-@media (max-width: 52rem) {
+/* Four narrow columns: the note gets more width and the panes more of the answer. */
+@media (min-width: 56.01rem) and (max-width: 68rem) {
+  .panes { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.3fr); }
+  .out { height: 7.875rem; }
+}
+@media (max-width: 56rem) {
   .panes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 48rem) {
@@ -245,6 +251,8 @@ section[id], span[id] { scroll-margin-top: 1rem; }
   h2 { font-size: 1.125rem; }
   .lede { margin-top: 0.25rem; }
   .lede .long { display: none; }
+  /* Room for the longest note, so choosing another measure does not move the table. */
+  .js .notes { min-height: 6em; }
   /* The wait switch goes under the panes, so the seven start higher. */
   .race { display: flex; flex-wrap: wrap; align-items: center; column-gap: 0.75rem; margin-top: 0.75rem; }
   .transport { display: contents; }
@@ -300,6 +308,7 @@ section[id], span[id] { scroll-margin-top: 1rem; }
   .by-what label, .waits, .whole summary, .links a { min-height: 2rem; }
   .foot nav a { min-height: 1.75rem; }
   .scrub input { height: 2.25rem; }
+  .ticks { margin-top: -0.35rem; }
 }
 /* Retina: the lines that part things are one device pixel. */
 @media (min-resolution: 2dppx) {
