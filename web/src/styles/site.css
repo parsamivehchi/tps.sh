@@ -275,7 +275,7 @@ section[id], span[id] { scroll-margin-top: 1rem; }
   .rows .tr { padding-block: 0.5rem; }
   .tr > :not(:first-child):not(.bar) { text-align: left; }
   .rows [data-col]::before { content: attr(data-label); display: block; font: 0.8125rem Geist, system-ui, sans-serif; letter-spacing: 0; color: var(--ink-3); }
-  .rows .tr > [data-col] { font-size: 0.9375rem; line-height: 1.35; align-self: end; }
+  .rows .tr > [data-col] { font-size: 0.9375rem; line-height: 1.35; align-self: start; }
   .board[data-by] .rows [data-col] { font-size: 0.9375rem; }
   .board[data-by='speed'] .rows [data-col='speed'], .board[data-by='wait'] .rows [data-col='wait'], .board[data-by='quality'] .rows [data-col='quality'], .board[data-by='cost'] .rows [data-col='cost'] { font-size: 1.125rem; }
   .by-what { width: 100%; border-radius: 1.5rem; }
