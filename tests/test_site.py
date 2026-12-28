@@ -155,6 +155,41 @@ class PublishedNumbers(unittest.TestCase):
             self.assertIn(f"{name} {value['tps']}", alt)
 
 
+class DesignScale(unittest.TestCase):
+    def styles(self, name: str) -> str:
+        css = "".join(re.findall(r"<style\b[^>]*>(.*?)</style>", built(name), re.S))
+        return re.sub(r"@font-face\{[^}]*\}", "", css)
+
+    def test_three_weights(self):
+        for name in ("index.html", "404.html"):
+            used = re.findall(r"(?:font-weight:|font:)\s*(\d{3})\b", self.styles(name))
+            self.assertLessEqual(set(used), {"400", "500", "600"}, name)
+
+    def test_one_run_is_drawn_one_mark_for_each_test(self):
+        drawing = re.search(r'<dt>One run</dt>.*?<svg class="passes"[^>]*>(.*?)</svg>', built("index.html"), re.S)
+        self.assertIsNotNone(drawing)
+        kinds = re.findall(r'<rect class="(cloud|local)"', drawing.group(1))
+        self.assertEqual((kinds.count("cloud"), kinds.count("local")), (3 * 21, 4 * 21))
+        self.assertEqual(len(kinds), len(published()))
+
+    def test_padding_and_gaps_are_on_the_4_px_scale(self):
+        for name in ("index.html", "404.html"):
+            found = re.findall(r"(?<![-\w])((?:padding|gap|row-gap|column-gap)(?:-[a-z-]+)?):([^;}]*)", self.styles(name))
+            self.assertTrue(found)
+            off = [f"{k}:{v}" for k, v in found
+                   if any(float(n) * 16 % 4 for n in re.findall(r"(\d*\.?\d+)rem", v))]
+            self.assertEqual(off, [], name)
+        # Fluid gaps that land between steps at 1440 wide (3vw is 43.2 px, 1vw is 14.4 px).
+        css = self.styles("index.html")
+        self.assertNotIn("3vw,3rem)", css)
+        self.assertNotIn("1vw,1rem)", css)
+
+    def test_the_owner_s_name_in_the_footer_is_a_full_touch_target(self):
+        page = built("index.html")
+        self.assertRegex(page, r'<p class="built"[^>]*>Built by <a href="https://mivehchi\.app"')
+        self.assertRegex(self.styles("index.html"), r"\.foot \.built a\{[^}]*min-height:2\.75rem")
+
+
 class SearchRules(unittest.TestCase):
     def setUp(self):
         self.page = built("index.html")
