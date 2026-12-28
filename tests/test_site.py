@@ -172,6 +172,18 @@ class DesignScale(unittest.TestCase):
         self.assertEqual((kinds.count("cloud"), kinds.count("local")), (3 * 21, 4 * 21))
         self.assertEqual(len(kinds), len(published()))
 
+    def test_padding_and_gaps_are_on_the_4_px_scale(self):
+        for name in ("index.html", "404.html"):
+            found = re.findall(r"(?<![-\w])((?:padding|gap|row-gap|column-gap)(?:-[a-z-]+)?):([^;}]*)", self.styles(name))
+            self.assertTrue(found)
+            off = [f"{k}:{v}" for k, v in found
+                   if any(float(n) * 16 % 4 for n in re.findall(r"(\d*\.?\d+)rem", v))]
+            self.assertEqual(off, [], name)
+        # Fluid gaps that land between steps at 1440 wide (3vw is 43.2 px, 1vw is 14.4 px).
+        css = self.styles("index.html")
+        self.assertNotIn("3vw,3rem)", css)
+        self.assertNotIn("1vw,1rem)", css)
+
 
 class SearchRules(unittest.TestCase):
     def setUp(self):
