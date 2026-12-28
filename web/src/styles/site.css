@@ -187,9 +187,10 @@ section[id], span[id] { scroll-margin-top: 1rem; }
 .honest dt { font-weight: 600; margin-bottom: 0.125rem; }
 .honest dd { color: var(--ink-2); }
 
-.dots, .squares { display: block; height: auto; max-width: 22rem; margin-top: 0.5rem; }
+.dots, .squares, .passes { display: block; height: auto; max-width: 22rem; margin-top: 0.5rem; }
 .dots .self { fill: var(--cloud); }
 .dots .other { fill: var(--ink-3); opacity: 0.45; }
+.passes rect { fill: var(--hue); }
 .squares .some { fill: var(--local); }
 .squares .none { fill: none; stroke: var(--local); stroke-width: 1.2; }
 /* run it */

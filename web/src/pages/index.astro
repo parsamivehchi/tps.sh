@@ -167,7 +167,8 @@ const ends = (m: (typeof models)[number]) => `${m.name} finishes at ${sec(m.tps)
   <section id="notes" class="wrap sec" aria-labelledby="h-notes">
     <h2 id="h-notes">Before you quote a number</h2>
     <dl class="honest card">
-      <div><dt>One run</dt><dd>{day}, one pass of each prompt per model. It shows no spread.</dd></div>
+      <div><dt>One run</dt><dd>{day}, one pass of each prompt per model. It shows no spread.
+        <svg class="passes" aria-hidden="true" width="100%" viewBox="0 0 210 49">{models.flatMap((m, row) => Array.from({ length: run.prompts }, (_, i) => <rect class={m.kind} x={i * 10 + 1} y={row * 7 + 1} width="8" height="5" rx="1.5" />))}</svg></dd></div>
       <div><dt>Claude judges Claude</dt><dd>{self} of the {scored} scored answers. That may favour the cloud models. {run.tests - scored} answers have no score.
         <svg class="dots" aria-hidden="true" width="100%" viewBox="0 0 260 60">{Array.from({ length: scored }, (_, i) => <circle class={i < self ? 'self' : 'other'} cx={(i % 26) * 10 + 5} cy={Math.floor(i / 26) * 10 + 5} r="3.5" />)}</svg></dd></div>
       <div><dt>Empty answers</dt><dd>glm-4.7-flash returned nothing on {glm.empty} of {run.prompts} prompts. Those count as zero for speed and wait, and the judge gave each {glm.scoreEmpty} out of 10.

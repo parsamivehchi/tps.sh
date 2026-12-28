@@ -165,6 +165,13 @@ class DesignScale(unittest.TestCase):
             used = re.findall(r"(?:font-weight:|font:)\s*(\d{3})\b", self.styles(name))
             self.assertLessEqual(set(used), {"400", "500", "600"}, name)
 
+    def test_one_run_is_drawn_one_mark_for_each_test(self):
+        drawing = re.search(r'<dt>One run</dt>.*?<svg class="passes"[^>]*>(.*?)</svg>', built("index.html"), re.S)
+        self.assertIsNotNone(drawing)
+        kinds = re.findall(r'<rect class="(cloud|local)"', drawing.group(1))
+        self.assertEqual((kinds.count("cloud"), kinds.count("local")), (3 * 21, 4 * 21))
+        self.assertEqual(len(kinds), len(published()))
+
 
 class SearchRules(unittest.TestCase):
     def setUp(self):
