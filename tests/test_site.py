@@ -155,6 +155,17 @@ class PublishedNumbers(unittest.TestCase):
             self.assertIn(f"{name} {value['tps']}", alt)
 
 
+class DesignScale(unittest.TestCase):
+    def styles(self, name: str) -> str:
+        css = "".join(re.findall(r"<style\b[^>]*>(.*?)</style>", built(name), re.S))
+        return re.sub(r"@font-face\{[^}]*\}", "", css)
+
+    def test_three_weights(self):
+        for name in ("index.html", "404.html"):
+            used = re.findall(r"(?:font-weight:|font:)\s*(\d{3})\b", self.styles(name))
+            self.assertLessEqual(set(used), {"400", "500", "600"}, name)
+
+
 class SearchRules(unittest.TestCase):
     def setUp(self):
         self.page = built("index.html")

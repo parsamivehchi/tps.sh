@@ -33,7 +33,7 @@ h1, h2, h3, p, ul, dl, dd, pre, fieldset { margin: 0; padding: 0; }
 ul { list-style: none; }
 fieldset { border: 0; min-width: 0; }
 /* Sizes: 13, 15, 17, 20, 24 and up to 52 for the heading. Each is set on its own; the root stays the reader's. */
-h1 { font-size: clamp(1.75rem, 1rem + 2.6vw, 3.25rem); font-weight: 430; letter-spacing: -0.035em; line-height: 1.08; text-wrap: balance; }
+h1 { font-size: clamp(1.75rem, 1rem + 2.6vw, 3.25rem); font-weight: 400; letter-spacing: -0.035em; line-height: 1.08; text-wrap: balance; }
 h2 { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.02em; line-height: 1.25; text-wrap: balance; }
 h3 { font-size: 0.9375rem; font-weight: 600; }
 p { text-wrap: pretty; }
@@ -81,7 +81,7 @@ section[id], span[id] { scroll-margin-top: 1rem; }
 .race { margin-top: clamp(0.75rem, 1.4vw, 1.25rem); background: var(--surface); border-radius: 0.875rem; box-shadow: var(--lift); padding: clamp(0.75rem, 1.2vw, 1rem); }
 .transport { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; }
 .play, .again, .copy { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; min-width: 2.75rem; border-radius: 2rem; background: var(--fill); }
-.play { background: var(--ink); color: var(--surface); width: 7rem; font-weight: 550; }
+.play { background: var(--ink); color: var(--surface); width: 7rem; font-weight: 600; }
 .play .ic { display: none; }
 .play[data-state='play'] .lucide-play, .play[data-state='pause'] .lucide-pause, .play[data-state='replay'] .lucide-rotate-ccw { display: block; }
 .play[data-state='replay'] ~ .again { visibility: hidden; }
@@ -184,7 +184,7 @@ section[id], span[id] { scroll-margin-top: 1rem; }
 .parts span { flex: 1 1 8rem; min-width: 0; }
 .parts b { font-family: var(--mono); font-weight: 600; color: var(--ink); }
 .honest { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem clamp(1.25rem, 3vw, 3rem); margin-top: 0.75rem; }
-.honest dt { font-weight: 550; margin-bottom: 0.125rem; }
+.honest dt { font-weight: 600; margin-bottom: 0.125rem; }
 .honest dd { color: var(--ink-2); }
 
 .dots, .squares { display: block; height: auto; max-width: 22rem; margin-top: 0.5rem; }
@@ -197,7 +197,7 @@ section[id], span[id] { scroll-margin-top: 1rem; }
 .shell { min-width: 0; background: #15171c; color: #e4e2dc; border-radius: 0.875rem; box-shadow: var(--lift); padding: 0.5rem 1rem 0.875rem; }
 .shell:last-child { grid-column: 1 / -1; }
 .bar-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.5rem; }
-.bar-top h3 { font-weight: 550; color: #bfc1c7; }
+.bar-top h3 { font-weight: 600; color: #bfc1c7; }
 .copy { padding: 0 0.875rem; min-width: 6rem; background: #262a32; font-size: 0.8125rem; }
 .shell pre { font-size: 0.8125rem; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
 /* A block, so spaces that hang at a line end stay inside it. */
