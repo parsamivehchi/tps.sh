@@ -184,6 +184,11 @@ class DesignScale(unittest.TestCase):
         self.assertNotIn("3vw,3rem)", css)
         self.assertNotIn("1vw,1rem)", css)
 
+    def test_the_owner_s_name_in_the_footer_is_a_full_touch_target(self):
+        page = built("index.html")
+        self.assertRegex(page, r'<p class="built"[^>]*>Built by <a href="https://mivehchi\.app"')
+        self.assertRegex(self.styles("index.html"), r"\.foot \.built a\{[^}]*min-height:2\.75rem")
+
 
 class SearchRules(unittest.TestCase):
     def setUp(self):

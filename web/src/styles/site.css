@@ -70,7 +70,7 @@ section[id], span[id] { scroll-margin-top: 1rem; }
 .foot { margin-top: clamp(2rem, 4vw, 3rem); padding-bottom: 1.5rem; color: var(--ink-3); font-size: 0.8125rem; }
 .foot .wrap { display: grid; gap: 0.25rem; }
 .foot nav { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1rem; }
-.foot nav a { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; }
+.foot nav a, .foot .built a { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; }
 
 /* the race */
 .hero { padding-top: clamp(0.5rem, 1vw, 0.75rem); }
@@ -310,7 +310,7 @@ section[id], span[id] { scroll-margin-top: 1rem; }
   .top a, .again { min-width: 2.25rem; }
   .theme label { width: 2rem; height: 2rem; }
   .by-what label, .waits, .whole summary, .links a { min-height: 2rem; }
-  .foot nav a { min-height: 1.75rem; }
+  .foot nav a, .foot .built a { min-height: 1.75rem; }
   .scrub input { height: 2.25rem; }
   .ticks { margin-top: -0.35rem; }
 }
