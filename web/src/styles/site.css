@@ -97,7 +97,7 @@ section[id], span[id] { scroll-margin-top: 1rem; }
 .scrub input::-moz-range-track { height: 6px; border-radius: 3px; background: var(--fill); }
 .scrub input::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--ink); border: 4px solid var(--surface); }
 .ticks { display: block; width: calc(100% - 22px); margin: -0.6rem 11px 0; overflow: visible; }
-.ticks rect { fill: var(--hue); translate: -1.5px; }
+.ticks rect { fill: var(--hue-ink); translate: -1.5px; }
 .scrub input:focus-visible { outline: none; }
 .scrub input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--cloud); outline: 2px solid transparent; }
 .scrub input:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 3px var(--cloud); outline: 2px solid transparent; }
@@ -116,7 +116,7 @@ section[id], span[id] { scroll-margin-top: 1rem; }
 .rate b { font-size: 1.0625rem; font-weight: 500; letter-spacing: -0.05em; color: var(--hue-ink); }
 .meter { display: block; margin: 0.125rem 0 0.5rem; }
 .track { fill: var(--fill); }
-.fill { fill: var(--hue); }
+.fill { fill: var(--hue-ink); }
 /* The newest line stays in view: the text is pinned to the bottom once it is taller than the box. */
 .out { display: flex; flex-direction: column-reverse; overflow: hidden; height: 5.625rem; font-size: 0.8125rem; line-height: 1.125rem; color: var(--ink-2); }
 .out code { display: block; flex: none; min-height: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -178,7 +178,7 @@ section[id], span[id] { scroll-margin-top: 1rem; }
 .split { display: block; margin-bottom: 0.625rem; }
 .split .a { fill: var(--ink); }
 .split .b { fill: var(--ink-3); }
-.split .c { fill: var(--cloud); }
+.split .c { fill: var(--cloud-ink); }
 .parts li { display: flex; flex-wrap: wrap; column-gap: 0.5rem; }
 .parts b { min-width: 3.6rem; }
 .parts span { flex: 1 1 8rem; min-width: 0; }
@@ -191,11 +191,11 @@ section[id], span[id] { scroll-margin-top: 1rem; }
 @media (min-width: 88rem) { .how, .honest { column-gap: 2.75rem; } }
 
 .dots, .squares, .passes { display: block; height: auto; max-width: 22rem; margin-top: 0.5rem; }
-.dots .self { fill: var(--cloud); }
-.dots .other { fill: var(--ink-3); opacity: 0.45; }
-.passes rect { fill: var(--hue); }
-.squares .some { fill: var(--local); }
-.squares .none { fill: none; stroke: var(--local); stroke-width: 1.2; }
+.dots .self { fill: var(--cloud-ink); }
+.dots .other { fill: var(--ink-3); }
+.passes rect { fill: var(--hue-ink); }
+.squares .some { fill: var(--local-ink); }
+.squares .none { fill: none; stroke: var(--local-ink); stroke-width: 1.2; }
 /* run it */
 .shells { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 0.75rem; }
 .shell { min-width: 0; background: #15171c; color: #e4e2dc; border-radius: 0.875rem; box-shadow: var(--lift); padding: 0.5rem 1rem 0.75rem; }

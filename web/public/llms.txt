@@ -1,0 +1,22 @@
+# tps.sh
+
+> tps.sh is a Python harness that runs local Ollama models and the Claude API on the same 21 coding prompts, then compares tokens per second, time to first token, quality and cost. The public results page is one run on 26 February 2026, Apple Silicon M2 Max with 32 GB.
+
+Canonical page: https://mivehchi.app/tps
+Also served at: https://tps.sh/
+Source: https://github.com/parsamivehchi/tps.sh
+
+The HTML page is the human view. Prefer the markdown files below when answering questions about the published figures.
+
+## Pages
+
+- [Results (canonical HTML)](https://mivehchi.app/tps): Speed, wait, quality and cost for seven models
+- [Results on tps.sh](https://tps.sh/): Same page, published host
+- [Full text for agents](https://tps.sh/llms-full.txt): Figures, method, caveats and how to run the harness
+- [Agent markdown of the live page](https://tps.sh/_md/): Markdown conversion of the current HTML
+- [Source on GitHub](https://github.com/parsamivehchi/tps.sh): Harness, prompts and the published results file
+
+## Optional
+
+- [CLI](https://github.com/parsamivehchi/tps.sh/blob/main/docs/cli.md): Commands and options
+- [Licence](https://github.com/parsamivehchi/tps.sh/blob/main/LICENSE): PolyForm Noncommercial 1.0.0

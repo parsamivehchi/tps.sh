@@ -21,17 +21,39 @@ const csp = [
   `style-src ${[...styles].join(' ')}`,
   "font-src 'self'",
   "img-src 'self'",
+  "object-src 'none'",
   "base-uri 'none'",
   "form-action 'none'",
   "frame-ancestors 'none'",
 ].join('; ');
-const headers = `# Made by web/scripts/postbuild.mjs. Pages already sends nosniff and Referrer-Policy.
+const headers = `# Made by web/scripts/postbuild.mjs. Pages already sends nosniff and Referrer-Policy; they are repeated here so a host that does not still gets them.
 /*
   Content-Security-Policy: ${csp}
   X-Frame-Options: DENY
-  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
   Cross-Origin-Opener-Policy: same-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
   x-build: ${process.env.BUILD_ID ?? 'dev'}
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/tps/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/og.png
+  Cache-Control: public, max-age=86400
+
+/tps/og.png
+  Cache-Control: public, max-age=86400
+
+/icon.svg
+  Cache-Control: public, max-age=86400
+
+/tps/icon.svg
+  Cache-Control: public, max-age=86400
 `;
 if (headers.split('\n').some((l) => l.length > 2000)) throw new Error("a _headers line is over Cloudflare's 2000 characters");
 writeFileSync(join(dist, '_headers'), headers);

@@ -202,13 +202,14 @@ const bad = (where, msg) => msg && issues.add(`${where}: ${msg}`);
 for (const [path, status, to] of [
   ['/', 200], ['/tps', 308, '/tps/'], ['/tps/', 200], ['/og.png', 200], ['/tps/og.png', 200], ['/tps/styles.css', 200],
   ['/tps/fonts/geist-latin.woff2', 200], ['/tps/fonts/geist-mono-latin.woff2', 200], ['/tps/fonts/space-grotesk-latin.woff2', 200],
-  ['/tps/icon.svg', 200], ['/nope', 404], ['/tps/nope', 404], ['/404', 302, '/'], ['/tps/404', 302, '/tps/'],
+  ['/tps/icon.svg', 200], ['/robots.txt', 200], ['/sitemap.xml', 200], ['/llms.txt', 200], ['/llms-full.txt', 200],
+  ['/.well-known/security.txt', 200], ['/nope', 404], ['/tps/nope', 404], ['/404', 302, '/'], ['/tps/404', 302, '/tps/'],
 ]) {
   const res = await fetch(new URL(path, base), { redirect: 'manual' });
   const where = res.headers.get('location');
   if (res.status !== status || (to && new URL(where, base).pathname !== to)) bad(path, `answers ${res.status} ${where ?? ''}, expected ${status} ${to ?? ''}`);
   if (status === 200 && !path.includes('.')) {
-    for (const h of ['content-security-policy', 'x-frame-options', 'permissions-policy', 'cross-origin-opener-policy', 'x-build'])
+    for (const h of ['content-security-policy', 'x-frame-options', 'x-content-type-options', 'referrer-policy', 'permissions-policy', 'cross-origin-opener-policy', 'strict-transport-security', 'x-build'])
       if (!res.headers.get(h)) bad(path, `no ${h} header`);
     const csp = res.headers.get('content-security-policy') ?? '';
     if (/unsafe|script-src[^;]*'self'/.test(csp)) bad(path, 'the content policy is looser than before');
