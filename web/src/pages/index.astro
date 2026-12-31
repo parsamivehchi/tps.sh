@@ -17,6 +17,30 @@ const by = [['speed', 'Speed'], ['wait', 'First word'], ['quality', 'Quality'], 
 const alt = `Bar chart of tokens per second in one run on ${day}, cloud and local models: ${models.map((m) => `${m.name} ${m.tps}`).join(', ')} (${glm.empty} of ${run.prompts} prompts came back empty, counted as zero).`;
 const title = 'tps.sh: seven models writing at their measured speeds';
 const description = 'One 355-token answer, streamed at the measured speed of 4 local Ollama models and 3 Claude models on an M2 Max. Speed, wait, quality and cost.';
+const canonical = 'https://mivehchi.app/tps';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      name: 'tps.sh',
+      url: canonical,
+      description,
+      publisher: { '@type': 'Person', name: 'Parsa Mivehchi', url: 'https://mivehchi.app' },
+    },
+    {
+      '@type': 'Dataset',
+      name: 'tps.sh February 2026 tokens-per-second run',
+      description,
+      url: canonical,
+      creator: { '@type': 'Person', name: 'Parsa Mivehchi', url: 'https://mivehchi.app' },
+      datePublished: '2026-02-26',
+      license: 'https://polyformproject.org/licenses/noncommercial/1.0.0/',
+      variableMeasured: ['tokens per second', 'time to first token', 'quality score', 'dollar cost'],
+      measurementTechnique: 'Same 21 coding prompts on local Ollama models and the Claude API, one Apple Silicon M2 Max with 32 GB',
+    },
+  ],
+};
 const install = `git clone https://github.com/parsamivehchi/tps.sh.git
 cd tps.sh
 python3 -m venv .venv
@@ -41,18 +65,24 @@ const repo = 'https://github.com/parsamivehchi/tps.sh';
 const shown = (code: string) => code.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/^#.*$/gm, '<span class="c">$&</span>');
 const ends = (m: (typeof models)[number]) => `${m.name} finishes at ${sec(m.tps)} s`;
 ---
-<Base title={title} description={description} canonical="https://mivehchi.app/tps">
+<Base title={title} description={description} canonical={canonical}>
   <Fragment slot="head">
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="tps.sh" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content="https://mivehchi.app/tps" />
+    <meta property="og:url" content={canonical} />
     <meta property="og:image" content="https://tps.sh/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={alt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content="https://tps.sh/og.png" />
+    <meta name="twitter:image:alt" content={alt} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </Fragment>
 
   <section id="speed" class="hero wrap" aria-labelledby="h1">
@@ -116,6 +146,7 @@ const ends = (m: (typeof models)[number]) => `${m.name} finishes at ${sec(m.tps)
         <p data-note="cost"><b>Shorter bar is better.</b> Dollar total of each model's cloud calls. The four local models cost nothing, so they tie. Judging added ${cost.judging} on top of the ${cost.run} run.</p>
       </div>
       <p class="vh lead" role="status"></p>
+      <p class="vh">The bars repeat the figures in the table. Each row names the model, then speed, first word, quality and cost.</p>
       <div class="table" role="table" aria-label={`Seven models in the run of ${day}`}>
         <div class="tr th" role="row">
           <span role="columnheader">Model</span>
@@ -132,7 +163,7 @@ const ends = (m: (typeof models)[number]) => `${m.name} finishes at ${sec(m.tps)
               <span role="cell" data-col="wait" data-label="First word">{m.ttft} s</span>
               <span role="cell" data-col="quality" data-label="Quality">{m.quality}</span>
               <span role="cell" data-col="cost" data-label="Cost">{money(m.cost)}</span>
-              <svg class="bar" aria-hidden="true" width="100%" height="10"><rect class="track" width="100%" height="10" rx="5" /><rect class="fill" width={`${(Number(m.tps) / top * 100).toFixed(2)}%`} height="10" rx="5" /></svg>
+              <svg class="bar" aria-hidden="true" width="100%" height="10"><rect class="track" width="100%" height="10" rx="5" /><rect class="fill" width={`${(Number(m.tps) / top * 100).toFixed(2)}%`} height="10" rx="5" /><title>{m.name}: {m.tps} tok/s</title></svg>
             </div>
           ))}
         </div>
@@ -153,12 +184,12 @@ const ends = (m: (typeof models)[number]) => `${m.name} finishes at ${sec(m.tps)
       </div>
       <div>
         <h3>How quality is scored</h3>
-        <svg class="split" aria-hidden="true" width="100%" height="14"><rect class="a" x="0" width="39.4%" height="14" rx="4" /><rect class="b" x="40%" width="34.4%" height="14" rx="4" /><rect class="c" x="75%" width="25%" height="14" rx="4" /></svg>
+        <svg class="split" role="img" aria-label="Quality weights: 40 percent correctness, 35 percent completeness, 25 percent clarity" width="100%" height="14"><rect class="a" x="0" width="39.4%" height="14" rx="4" /><rect class="b" x="40%" width="34.4%" height="14" rx="4" /><rect class="c" x="75%" width="25%" height="14" rx="4" /></svg>
         <ul class="parts"><li><b>40%</b><span>correctness: does the code work</span></li><li><b>35%</b><span>completeness: does it answer all of the prompt</span></li><li><b>25%</b><span>clarity: is it easy to read</span></li></ul>
       </div>
       <div>
         <h3>What it cost: ${cost.total}</h3>
-        <svg class="split" aria-hidden="true" width="100%" height="14"><rect class="a" x="0" width={`${(Number(cost.run) / Number(cost.total) * 100 - 0.6).toFixed(1)}%`} height="14" rx="4" /><rect class="c" x={`${(Number(cost.run) / Number(cost.total) * 100).toFixed(1)}%`} width={`${(Number(cost.judging) / Number(cost.total) * 100).toFixed(1)}%`} height="14" rx="4" /></svg>
+        <svg class="split" role="img" aria-label={`Cost split: $${cost.run} cloud calls and $${cost.judging} judging`} width="100%" height="14"><rect class="a" x="0" width={`${(Number(cost.run) / Number(cost.total) * 100 - 0.6).toFixed(1)}%`} height="14" rx="4" /><rect class="c" x={`${(Number(cost.run) / Number(cost.total) * 100).toFixed(1)}%`} width={`${(Number(cost.judging) / Number(cost.total) * 100).toFixed(1)}%`} height="14" rx="4" /></svg>
         <ul class="parts"><li><b>${cost.run}</b><span>the cloud calls of the run</span></li><li><b>${cost.judging}</b><span>the judging</span></li><li><b>$0</b><span>per call for the local models</span></li></ul>
       </div>
     </div>
@@ -168,11 +199,11 @@ const ends = (m: (typeof models)[number]) => `${m.name} finishes at ${sec(m.tps)
     <h2 id="h-notes">Before you quote a number</h2>
     <dl class="honest card">
       <div><dt>One run</dt><dd>{day}, one pass of each prompt per model. It shows no spread.
-        <svg class="passes" aria-hidden="true" width="100%" viewBox="0 0 210 49">{models.flatMap((m, row) => Array.from({ length: run.prompts }, (_, i) => <rect class={m.kind} x={i * 10 + 1} y={row * 7 + 1} width="8" height="5" rx="1.5" />))}</svg></dd></div>
+        <svg class="passes" role="img" aria-label={`${run.tests} tests: one mark for each prompt on each of the seven models`} width="100%" viewBox="0 0 210 49">{models.flatMap((m, row) => Array.from({ length: run.prompts }, (_, i) => <rect class={m.kind} x={i * 10 + 1} y={row * 7 + 1} width="8" height="5" rx="1.5" />))}</svg></dd></div>
       <div><dt>Claude judges Claude</dt><dd>{self} of the {scored} scored answers. That may favour the cloud models. {run.tests - scored} answers have no score.
-        <svg class="dots" aria-hidden="true" width="100%" viewBox="0 0 260 60">{Array.from({ length: scored }, (_, i) => <circle class={i < self ? 'self' : 'other'} cx={(i % 26) * 10 + 5} cy={Math.floor(i / 26) * 10 + 5} r="3.5" />)}</svg></dd></div>
+        <svg class="dots" role="img" aria-label={`${self} of ${scored} scored answers are Claude judging Claude`} width="100%" viewBox="0 0 260 60">{Array.from({ length: scored }, (_, i) => <circle class={i < self ? 'self' : 'other'} cx={(i % 26) * 10 + 5} cy={Math.floor(i / 26) * 10 + 5} r="3.5" />)}</svg></dd></div>
       <div><dt>Empty answers</dt><dd>glm-4.7-flash returned nothing on {glm.empty} of {run.prompts} prompts. Those count as zero for speed and wait, and the judge gave each {glm.scoreEmpty} out of 10.
-        <svg class="squares" aria-hidden="true" width="100%" viewBox="0 0 210 10">{Array.from({ length: run.prompts }, (_, i) => <rect class={i < glm.empty ? 'none' : 'some'} x={i * 10 + 1} y="1" width="8" height="8" rx="2" />)}</svg></dd></div>
+        <svg class="squares" role="img" aria-label={`${glm.empty} of ${run.prompts} glm-4.7-flash answers were empty`} width="100%" viewBox="0 0 210 10">{Array.from({ length: run.prompts }, (_, i) => <rect class={i < glm.empty ? 'none' : 'some'} x={i * 10 + 1} y="1" width="8" height="8" rx="2" />)}</svg></dd></div>
       <div><dt>The race is a replay</dt><dd>It plays average speeds, not a recording. Real answers differ in length and pace.</dd></div>
       <div><dt>Your machine</dt><dd>Other hardware, Ollama versions and model versions give other numbers.</dd></div>
       <div><dt>Coding only</dt><dd>{run.prompts} coding prompts say nothing about other kinds of work.</dd></div>

@@ -207,6 +207,10 @@ class SearchRules(unittest.TestCase):
     def test_one_heading_and_one_canonical(self):
         self.assertEqual(len(re.findall(r"<h1\b", self.page)), 1)
         self.assertEqual(self.first(r'<link rel="canonical" href="([^"]*)"'), "https://mivehchi.app/tps")
+        self.assertEqual(self.page.count('rel="canonical"'), 1)
+        self.assertIn('application/ld+json', self.page)
+        self.assertIn('"Dataset"', self.page)
+        self.assertIn('<meta name="twitter:title"', self.page)
 
     def test_links_and_the_places_other_pages_link_to(self):
         for url in ("https://mivehchi.app/battcal/", "https://mivehchi.app/netbar", "https://mivehchi.app/mac-setup/",
@@ -267,8 +271,11 @@ class WhatPagesServes(unittest.TestCase):
                 for body in re.findall(rf"<{tag}\b[^>]*>(.*?)</{tag}>", page, re.S):
                     digest = base64.b64encode(hashlib.sha256(body.encode()).digest()).decode()
                     self.assertIn(f"'sha256-{digest}'", rules[rule], name)
-        for header in ("X-Frame-Options: DENY", "Permissions-Policy:", "Cross-Origin-Opener-Policy: same-origin", "x-build:"):
+        for header in ("X-Frame-Options: DENY", "X-Content-Type-Options: nosniff",
+                       "Referrer-Policy: strict-origin-when-cross-origin", "Permissions-Policy:",
+                       "Cross-Origin-Opener-Policy: same-origin", "Strict-Transport-Security:", "x-build:"):
             self.assertIn(header, headers)
+        self.assertIn("object-src 'none'", policy)
 
     def test_every_file_the_pages_ask_for_is_there_under_tps(self):
         for name in ("index.html", "404.html"):
@@ -281,9 +288,22 @@ class WhatPagesServes(unittest.TestCase):
 
     def test_old_addresses_keep_their_files(self):
         for name in ("og.png", "styles.css", "404.html", "fonts/geist-latin.woff2",
-                     "fonts/geist-mono-latin.woff2", "fonts/OFL-Geist.txt"):
+                     "fonts/geist-mono-latin.woff2", "fonts/OFL-Geist.txt",
+                     "robots.txt", "sitemap.xml", "llms.txt", "llms-full.txt",
+                     ".well-known/security.txt"):
             self.assertTrue((DIST / name).is_file(), name)
         self.assertIn("/404 / 302", built("_redirects"))
+        robots = built("robots.txt")
+        self.assertIn("Sitemap: https://tps.sh/sitemap.xml", robots)
+        self.assertIn("GPTBot", robots)
+        self.assertIn("ClaudeBot", robots)
+        self.assertIn("https://mivehchi.app/tps", built("sitemap.xml"))
+        self.assertNotIn("https://tps.sh/</loc>", built("sitemap.xml"))
+        security = built(".well-known/security.txt")
+        self.assertIn("Contact: https://mivehchi.app/contact", security)
+        self.assertIn("Canonical: https://tps.sh/.well-known/security.txt", security)
+        self.assertTrue(built("llms.txt").startswith("# tps.sh"))
+        self.assertIn("169.7", built("llms-full.txt"))
 
     def test_the_build_names_itself(self):
         meta = re.search(r'<meta name="build" content="([^"]+)"', built("index.html")).group(1)

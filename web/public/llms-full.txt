@@ -1,0 +1,56 @@
+# tps.sh
+
+> One run of seven models on 21 coding prompts, measured in tokens per second, time to first token, quality and cost.
+
+Canonical page: https://mivehchi.app/tps
+Also served at: https://tps.sh/
+Source: https://github.com/parsamivehchi/tps.sh
+Published results file: https://github.com/parsamivehchi/tps.sh/blob/88541d0/dashboard/public/data/dashboard_data.json
+Run: combined_full, 26 February 2026
+Machine: Apple Silicon M2 Max, 32 GB
+Tests: 147 (7 models × 21 prompts)
+Cost: $3.95 ($2.69 cloud calls + $1.26 judging). Local models cost nothing per call.
+
+## Results
+
+| Model | Type | tok/s | First word | Quality / 10 | Cost |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Claude Haiku 4.5 | Claude API | 169.7 | 0.5 s | 8.25 | $0.28 |
+| Claude Sonnet 4.6 | Claude API | 77.7 | 1.0 s | 8.59 | $0.93 |
+| Claude Opus 4.6 | Claude API | 76.6 | 1.8 s | 8.65 | $1.48 |
+| qwen3-coder | local, 30B MoE | 48.8 | 1.1 s | 7.48 | Free |
+| qwen2.5-coder:14b | local, 14B dense | 15.6 | 1.5 s | 6.64 | Free |
+| deepseek-r1:14b | local, 14B dense | 14.6 | 70.2 s | 5.89 | Free |
+| glm-4.7-flash | local, ~9B dense | 10.2 | 54.8 s | 5.30 | Free |
+
+glm-4.7-flash returned nothing on 8 of 21 prompts. Speed and wait count those as zero. On the 13 it answered it wrote 16.4 tok/s, and the wait averaged 88.5 s. The judge scored each empty answer 1.0.
+
+## How it was measured
+
+A Python harness ran the same 21 coding prompts on every model. Local models ran through Ollama. Cloud models ran through the Claude API. Claude Sonnet 4.6 scored quality: 40% correctness, 35% completeness, 25% clarity.
+
+Prompt kinds, 3 each: Code Generation, Debugging & Reasoning, Short Quick Tasks, Long Complex Research, Refactoring, Explanation & Teaching, Tool Calling / Agentic.
+
+The race on the page replays one real 355-token answer by Claude Haiku 4.5 (prompt sq_flatten_list), shared out evenly at each model's average speed. It is not a recording.
+
+## Before you quote a number
+
+- One run, one pass of each prompt per model. It shows no spread.
+- Claude judges Claude: 62 of the 143 scored answers. That may favour the cloud models. 4 answers have no score.
+- Other hardware, Ollama versions and model versions give other numbers.
+- 21 coding prompts say nothing about other kinds of work.
+
+## Run it
+
+Python 3.12 or newer. Local models need Ollama. Cloud models and judging need an Anthropic API key.
+
+```
+git clone https://github.com/parsamivehchi/tps.sh.git
+cd tps.sh
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m llm_bench cost-estimate
+```
+
+Licence: PolyForm Noncommercial 1.0.0. Contact: https://mivehchi.app/contact

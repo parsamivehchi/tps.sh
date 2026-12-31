@@ -20,9 +20,12 @@ const face = (name: string, file: string) => `@font-face{font-family:'${name}';f
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     {canonical ? <link rel="canonical" href={canonical} /> : <meta name="robots" content="noindex" />}
+    {canonical && <link rel="sitemap" type="application/xml" href="https://tps.sh/sitemap.xml" />}
+    {canonical && <link rel="describedby" href="https://tps.sh/llms.txt" />}
+    {canonical && <link rel="alternate" type="text/markdown" title="Markdown" href="https://tps.sh/_md/" />}
     <link rel="icon" href="/tps/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/tps/apple-touch-icon.png" />
-    <link rel="preload" href="/tps/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/tps/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="high" />
     <link rel="preload" href="/tps/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
     <style is:inline set:html={face('Geist', 'geist-latin') + face('Geist Mono', 'geist-mono-latin')} />
     <slot name="head" />
