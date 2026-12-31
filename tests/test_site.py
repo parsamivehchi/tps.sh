@@ -189,6 +189,16 @@ class DesignScale(unittest.TestCase):
         self.assertRegex(page, r'<p class="built"[^>]*>Built by <a href="https://mivehchi\.app"')
         self.assertRegex(self.styles("index.html"), r"\.foot \.built a\{[^}]*min-height:2\.75rem")
 
+    def test_the_phone_header_covers_the_safe_area_and_the_dynamic_viewport(self):
+        page = built("index.html")
+        css = self.styles("index.html")
+        self.assertIn("viewport-fit=cover", page)
+        self.assertIn("safe-area-inset-top", css)
+        self.assertIn("safe-area-inset-bottom", css)
+        self.assertIn("100dvh", css)
+        self.assertRegex(css, r"\.top a\{[^}]*min-height:2\.75rem")
+        self.assertRegex(css, r"\.theme label\{[^}]*width:2\.75rem;height:2\.75rem")
+
 
 class SearchRules(unittest.TestCase):
     def setUp(self):

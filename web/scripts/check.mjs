@@ -226,6 +226,13 @@ try {
         const at = `${path} ${width}${script ? '' : ' no script'}`;
         await page.visit(new URL(path, base).href, width, { touch, script, still });
         bad(at, await page.run(overflow));
+        if (width === 320 || width === 390) bad(at, await page.run(`(() => {
+          const items = [...document.querySelectorAll('.top a, .theme label')].filter((e) => e.getClientRects().length);
+          const tops = items.map((e) => Math.round(e.getBoundingClientRect().top));
+          const short = items.filter((e) => e.getBoundingClientRect().height < 43.9 || e.getBoundingClientRect().width < 43.9);
+          if (short.length) return 'header control under 44 px: ' + short.map((e) => (e.textContent || e.className).trim().slice(0, 20)).join(', ');
+          return Math.max(...tops) - Math.min(...tops) > 8 ? 'the header wraps' : null;
+        })()`));
         if (width >= 320 && width <= 820) for (const m of await page.run(short)) bad(at, m);
         for (const m of await page.run(tiny)) bad(at, m);
         if (!script) bad(at, await page.run(`[...document.querySelectorAll('.notes b')].some((b) => b.getClientRects().length && b.textContent.startsWith('Shorter')) ? 'a note says shorter is better over the speed bars' : null`));
